@@ -6,7 +6,7 @@ export default function WhyUs() {
 	return (
 		<section className='px-10 py-20 relative overflow-hidden'>
 			<div className='flex items-center justify-between'>
-				<Subheading className='text-white'>Built for you</Subheading>
+				<Subheading className='text-white font-semibold'>Built for you</Subheading>
 				<Paragraph className='text-gray-400 text-lg w-[700px] uppercase text-right'>
 					Our Philosophy
 				</Paragraph>
@@ -19,7 +19,7 @@ export default function WhyUs() {
 							<span className='text-sm uppercase tracking-wider text-blue-200 font-semibold'>
 								Collaboration
 							</span>
-							<Subheading className='text-white'>United by Code</Subheading>
+							<Subheading className='text-white font-semibold'>United by Code</Subheading>
 							<Paragraph className='text-gray-300 text-base max-w-[600px]'>
 								Our team works in perfect synesrgy to deliver robust solutions
 								that exceed expectations.
@@ -52,22 +52,22 @@ export default function WhyUs() {
 
 					<Paragraph className='max-w-screen-lg pt-10 text-2xl text-white'>
 						We are your{' '}
-						<span className='font-bold text-blue-500'>strategic ally</span> in
+						<span className='font-semibold text-blue-500'>strategic ally</span> in
 						the ever-evolving world of software development. At Boxode, we{' '}
-						<span className='font-bold text-blue-500'>
+						<span className='font-semibold text-blue-500'>
 							transform ideas into scalable, innovative solutions
 						</span>{' '}
 						by leveraging cutting-edge technology and industry expertise. From{' '}
-						<span className='font-bold text-blue-500'>
+						<span className='font-semibold text-blue-500'>
 							concept to deployment
 						</span>
 						, we empower{' '}
-						<span className='font-bold text-blue-500'>
+						<span className='font-semibold text-blue-500'>
 							businesses, startups, and companies of all sizes
 						</span>{' '}
 						to achieve their{' '}
-						<span className='font-bold text-blue-500'>digital goals</span> with{' '}
-						<span className='font-bold text-blue-500'>
+						<span className='font-semibold text-blue-500'>digital goals</span> with{' '}
+						<span className='font-semibold text-blue-500'>
 							precision and efficiency
 						</span>
 						.
