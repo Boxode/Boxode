@@ -33,7 +33,7 @@ export default function FAQ() {
 							<div className="flex items-center gap-2 mb-4">
 								<span className="px-2 py-1 rounded bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono tracking-wider uppercase">Briefing Room</span>
 							</div>
-							<Subheading className="text-4xl md:text-5xl text-white mb-6">
+							<Subheading className="text-4xl md:text-5xl text-white mb-6 font-semibold">
 								Mission Protocols <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">FAQ</span>
 							</Subheading>
 							<Paragraph className="text-slate-400 text-lg">
