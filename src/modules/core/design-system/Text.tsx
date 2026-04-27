@@ -9,7 +9,7 @@ export function Heading({ children, className }: Readonly<TitleProps>) {
 	return (
 		<h1
 			className={classNames(
-				'text-5xl md:text-7xl tracking-tight font-GilroyBold text-balance',
+				'text-5xl md:text-7xl tracking-tighter font-heading text-balance font-bold',
 				className
 			)}
 		>
@@ -22,7 +22,7 @@ export function Subheading({ children, className }: Readonly<TitleProps>) {
 	return (
 		<h2
 			className={classNames(
-				'text-3xl md:text-5xl tracking-tight font-GilroyBold text-balance',
+				'text-3xl md:text-5xl tracking-tight font-display text-balance',
 				className
 			)}
 		>
@@ -33,7 +33,7 @@ export function Subheading({ children, className }: Readonly<TitleProps>) {
 
 export function Paragraph({ children, className }: Readonly<TitleProps>) {
 	return (
-		<p className={classNames('font-ASRegular text-pretty', className)}>
+		<p className={classNames('font-accent text-pretty', className)}>
 			{children}
 		</p>
 	)
