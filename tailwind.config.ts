@@ -12,9 +12,9 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				ASRegular: ['ASRegular', 'system-ui', 'sans-serif'],
-				GilroyBold: ['GilroyBold', 'system-ui', 'sans-serif'],
-				GilroySemibold: ['GilroySemibold', 'system-ui', 'sans-serif']
+				accent: ['Albert Sans Variable', 'system-ui', 'sans-serif'],
+				display: ['Urbanist Variable', 'system-ui', 'sans-serif'],
+				heading: ['Urbanist Variable', 'system-ui', 'sans-serif']
 			},
 			animation: {
 				'shiny-text': 'shiny-text 6s infinite',
