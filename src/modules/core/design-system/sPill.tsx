@@ -9,7 +9,7 @@ export default function SPill({ textPrimary, href }: SPillProps) {
 	return (
 		<a
 			href={href}
-			className='group relative inline-flex badge overflow-hidden transition items-center font-ASRegular font-medium'
+			className='group relative inline-flex badge overflow-hidden transition items-center font-accent font-semibold'
 		>
 			<span>{textPrimary}</span>
 			<div className='ml-2 -rotate-45 transition-all duration-200 group-hover:rotate-0 items-center justify-center flex'>
