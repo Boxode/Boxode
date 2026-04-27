@@ -11,6 +11,8 @@
 		"format:check": "prettier --check src"
 	},
 	"dependencies": {
+		"@fontsource-variable/albert-sans": "^5.2.8",
+		"@fontsource-variable/urbanist": "^5.2.7",
 		"@radix-ui/react-collapsible": "^1.1.12",
 		"@radix-ui/react-dialog": "^1.1.15",
 		"@radix-ui/react-navigation-menu": "^1.2.14",
