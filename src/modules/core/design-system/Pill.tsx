@@ -22,10 +22,10 @@ export default function Pill({ textPrimary, textAccent, href }: PillProps) {
 		<a className='badge' href={href}>
 			<span className='shiny-star'></span>
 			<ShinyText className='flex items-center space-x-2'>
-				<span className='text-white/70 font-ASRegular font-medium'>
+				<span className='text-white/70 font-display font-semibold'>
 					{textPrimary}
 				</span>
-				<span className='text-white font-GilroySemibold'>{textAccent}</span>
+				<span className='text-white font-display font-medium'>{textAccent}</span>
 			</ShinyText>
 		</a>
 	)
