@@ -52,7 +52,7 @@ export function Header() {
 					<NavigationMenu className='hidden lg:flex'>
 						<NavigationMenuList>
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className='text-white font-ASRegular font-semibold tracking-wide'>
+								<NavigationMenuTrigger className='text-white font-display font-semibold tracking-wide'>
 									Products
 								</NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -71,7 +71,7 @@ export function Header() {
 								</NavigationMenuContent>
 							</NavigationMenuItem>
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className='text-white font-ASRegular font-semibold tracking-wide'>
+								<NavigationMenuTrigger className='text-white font-display font-semibold tracking-wide'>
 									Solutions
 								</NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -90,7 +90,7 @@ export function Header() {
 								</NavigationMenuContent>
 							</NavigationMenuItem>
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className='text-white font-ASRegular font-semibold tracking-wide'>
+								<NavigationMenuTrigger className='text-white font-display font-semibold tracking-wide'>
 									Resources
 								</NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -112,7 +112,7 @@ export function Header() {
 								<Link
 									href='/enterprise'
 									passHref
-									className='inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm transition-colors focus:outline-none disabled:pointer-events-none disabled:opacity-50 text-white font-ASRegular font-semibold tracking-wide'
+									className='inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm transition-colors focus:outline-none disabled:pointer-events-none disabled:opacity-50 text-white font-display font-semibold tracking-wide'
 								>
 									Enterprise
 								</Link>
@@ -123,13 +123,13 @@ export function Header() {
 				<div className='flex items-center space-x-4'>
 					<a
 						href='/login'
-						className='hidden text-white font-ASRegular font-semibold tracking-wide lg:inline-flex text-sm bg-transparent hover:bg-neutral-800 transition-colors px-3.5 py-1.5 rounded-lg'
+						className='hidden text-white font-display font-semibold tracking-wide lg:inline-flex text-sm bg-transparent hover:bg-neutral-800 transition-colors px-3.5 py-1.5 rounded-lg'
 					>
 						Log In
 					</a>
 					<a
 						href='/contact'
-						className='hidden text-white font-ASRegular font-semibold tracking-wide lg:inline-flex text-sm bg-transparent hover:bg-neutral-800 transition-colors px-3.5 py-1.5 rounded-lg'
+						className='hidden text-white font-display font-semibold tracking-wide lg:inline-flex text-sm bg-transparent hover:bg-neutral-800 transition-colors px-3.5 py-1.5 rounded-lg'
 					>
 						Contact
 					</a>
@@ -177,7 +177,7 @@ export function Header() {
 							side='right'
 							className='w-[300px] sm:w-[400px] bg-black'
 						>
-							<SheetDescription className='text-white font-ASRegular font-semibold tracking-wide sr-only'>
+							<SheetDescription className='text-white font-display font-semibold tracking-wide sr-only'>
 								Menu
 							</SheetDescription>
 							<MobileNav />
@@ -209,11 +209,11 @@ function ListItem({
 				>
 					<div className='flex items-center gap-2 text-white'>
 						{icon}
-						<h3 className='text-sm font-GilroySemibold leading-snug'>
+						<h3 className='text-sm font-display leading-snug font-semibold'>
 							{title}
 						</h3>
 					</div>
-					<p className='line-clamp-2 text-sm font-ASRegular leading-snug text-white/70'>
+					<p className='line-clamp-2 text-sm font-display leading-snug text-white/70'>
 						{children}
 					</p>
 				</Link>
@@ -240,7 +240,7 @@ function MobileNavItem({
 		return (
 			<Link
 				href={href!}
-				className='flex h-10 items-center justify-between px-4 font-semibold font-ASRegular tracking-wide text-white'
+				className='flex h-10 items-center justify-between px-4 font-semibold font-display tracking-wide text-white'
 			>
 				{title}
 			</Link>
@@ -291,13 +291,13 @@ function MobileNav() {
 			<div className='px-4 py-4 space-y-2 border-t border-white/10'>
 				<a
 					href='/login'
-					className='w-full justify-start text-white font-ASRegular font-semibold tracking-wide'
+					className='w-full justify-start text-white font-display font-semibold tracking-wide'
 				>
 					Log In
 				</a>
 				<a
 					href='/contact'
-					className='w-full justify-start text-white font-ASRegular font-semibold tracking-wide'
+					className='w-full justify-start text-white font-display font-semibold tracking-wide'
 				>
 					Contact
 				</a>
