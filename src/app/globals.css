@@ -4,27 +4,19 @@
 
 @layer base {
 	@font-face {
-		font-family: ASRegular;
-		src: url(/Fonts/AlbertSans-Regular.woff2) format('woff2');
-		font-weight: 400;
+		font-family: 'Albert Sans Variable';
 		font-style: normal;
 		font-display: swap;
+		font-weight: 100 900;
+		src: url(@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2) format('woff2-variations');
 	}
 
 	@font-face {
-		font-family: GilroySemibold;
-		src: url(/Fonts/Gilroy-SemiBold.woff2) format('woff2');
-		font-weight: 600;
-		font-style: normal;
-		font-display: swap;
-	}
-
-	@font-face {
-		font-family: GilroyBold;
-		src: url(/Fonts/Gilroy-Bold.woff2) format('woff2');
-		font-weight: bold;
-		font-style: normal;
-		font-display: swap;
+  font-family: 'Urbanist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2) format('woff2-variations');
 	}
 }
 
