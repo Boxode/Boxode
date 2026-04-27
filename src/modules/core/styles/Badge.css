@@ -1,7 +1,7 @@
 .badge {
 	position: relative;
 	text-decoration: none;
-	padding: 6px 14px;
+	padding: 8px 18px;
 	color: white;
 	font-weight: 400;
 	font-size: 14px;
@@ -9,8 +9,7 @@
 	background: rgba(0, 0, 0, 0.25);
 	backdrop-filter: blur(5px);
 	-webkit-backdrop-filter: blur(5px);
-	border: 1px solid rgba(255, 255, 255, 0.18);
-
+	border: 1px solid rgba(255, 255, 255, 0.265);
 	border-radius: 999px;
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 	user-select: none;
