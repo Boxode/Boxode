@@ -14,7 +14,7 @@ export default function Home() {
 					<Pill
 						textPrimary='Boxode have a new image.'
 						textAccent='Read More →'
-						href='https://boxode.org/'
+						href='https://blog.boxode.org/'
 					/>
 				</div>
 				<div className='flex jusfity-center flex-col items-center'>
@@ -32,7 +32,7 @@ export default function Home() {
 						aria-label='Contact us for more information about a project/product'
 						className='group relative overflow-hidden rounded-lg flex items-center bg-white/10 border border-white/15 backdrop-blur-sm px-5 py-3 text-base font-semibold text-white'
 					>
-						<span className='relative z-10 group-hover:text-black transition-colors font-ASRegular tracking-wide'>
+						<span className='relative z-10 group-hover:text-black transition-colors font-display tracking-wide'>
 							Contact us
 						</span>
 						<div className='relative z-10 ml-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white'>
@@ -59,7 +59,7 @@ export default function Home() {
 						<AvatarCircle />
 						<Link
 							href='/careers'
-							className='font-ASRegular max-w-64 text-pretty text-gray-300 text-sm font-medium hover:text-white transition-colors'
+							className='font-display max-w-64 text-pretty text-gray-300 text-sm font-medium hover:text-white transition-colors'
 						>
 							Join us and let&apos;s build the future of software development.
 						</Link>
