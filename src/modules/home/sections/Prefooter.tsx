@@ -2,6 +2,7 @@
 import { Paragraph, Subheading } from '@/core/design-system/Text'
 import { useInView } from 'react-intersection-observer'
 import Rocket from '@/core/components/ui/icons/rocket'
+import { InteractiveHoverButton } from '@/core/components/ui/interactive-button'
 
 export default function Prefooter() {
 	const { ref, inView } = useInView({
@@ -37,10 +38,9 @@ export default function Prefooter() {
 				<Paragraph className="text-lg md:text-2xl text-blue-100/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
 					Your mission to digital transformation starts here. Initiate the sequence and let's explore new horizons together.
 				</Paragraph>
-				<a className="glow-button group inline-flex items-center justify-center gap-3 px-10 py-5 text-lg font-bold text-white bg-primary rounded-full hover:bg-blue-600 transition-all duration-300 transform hover:scale-105 border border-blue-400/30 backdrop-blur-sm" href="#">
-					<span className='font-ASRegular'>INITIATE CONTACT</span>
-					<Rocket className='size-5' color='currentColor' stroke='currentColor' />
-				</a>
+				<InteractiveHoverButton href="/contact">
+					<span>Get in Touch</span>
+				</InteractiveHoverButton>
 				<div className="mt-16 flex justify-center gap-8 opacity-60">
 					<Paragraph className="flex flex-col items-center">
 						<span className="text-3xl font-bold text-white">200+</span>
