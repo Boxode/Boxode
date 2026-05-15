@@ -4,6 +4,9 @@ import { Paragraph, Subheading } from '@/core/design-system/Text'
 import { TechPill } from '@/core/design-system/PillTech'
 import Brackets from '@/core/components/ui/icons/brackets'
 import WebDev from '@/core/components/ui/icons/webdev'
+import Cloud from '@/core/components/ui/icons/cloud'
+import AIBrain from '@/modules/core/components/ui/icons/ai-brain'
+import Mobile from '@/modules/core/components/ui/icons/mobile'
 
 export default function Solutions() {
 	return (
@@ -19,7 +22,10 @@ export default function Solutions() {
 			</div>
 			<div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-4'>
 				<div className='h-40 md:h-auto md:col-span-2 lg:col-span-3 lg:row-span-2 group'>
-					<CardSpotlight className='px-12'>
+					<CardSpotlight className='px-12' colors={[
+						[168, 85, 247],
+						[124, 58, 237]
+					]}>
 						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-purple-900 to-purple-700 flex items-center justify-center size-10 rounded-md'>
 							<WebDev className='size-6 text-purple-400' stroke='currentColor' color='currentColor' />
 						</div>
@@ -75,8 +81,8 @@ export default function Solutions() {
 							[52, 211, 153]
 						]}
 					>
-						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-purple-900 to-transparent flex items-center justify-center size-10 rounded-md'>
-							<span className='text-white'>&bull;</span>
+						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-green-900 to-green-700 flex items-center justify-center size-10 rounded-md'>
+							<AIBrain className='size-6 text-green-400' stroke='currentColor' color='currentColor' />
 						</div>
 						<div className='mt-4 relative z-20 flex justify-between'>
 							<div>
@@ -102,12 +108,12 @@ export default function Solutions() {
 					<CardSpotlight
 						className='overflow-hidden'
 						colors={[
-							[251, 146, 60],
-							[245, 158, 11]
+							[59, 130, 246],
+							[37, 99, 235]
 						]}
 					>
-						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-purple-900 to-transparent flex items-center justify-center size-10 rounded-md'>
-							<span className='text-white'>&bull;</span>
+						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-blue-900 to-blue-700 flex items-center justify-center size-10 rounded-md'>
+							<Cloud className='size-6 text-blue-400' stroke='currentColor' color='currentColor' />
 						</div>
 						<div className='mt-4 relative z-20 flex justify-between'>
 							<div>
@@ -136,8 +142,8 @@ export default function Solutions() {
 							[236, 72, 153]
 						]}
 					>
-						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-purple-900 to-transparent flex items-center justify-center size-10 rounded-md'>
-							<span className='text-white'>&bull;</span>
+						<div className='text-xl font-bold relative z-20 mt-2 bg-gradient-to-b from-red-900 to-red-700 flex items-center justify-center size-10 rounded-md'>
+							<Mobile className='size-6 text-red-400' stroke='currentColor' color='currentColor' />
 						</div>
 						<div className='mt-4 relative z-20 flex justify-between group'>
 							<div>
