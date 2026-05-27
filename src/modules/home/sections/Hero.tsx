@@ -8,8 +8,8 @@ import Link from '@/core/design-system/Link'
 
 export default function Home() {
 	return (
-		<section className='bg-black bg-[linear-gradient(to_bottom,#000,#132a3e_34%,#1a3b55_65%,#1c4d70_82%)] h-screen relative overflow-clip'>
-			<div className='py-16 md:py-32 max-w-screen-xl mx-auto px-4 relative z-20'>
+		<section className='bg-black bg-[linear-gradient(to_bottom,#000,#132a3e_34%,#1a3b55_65%,#1c4d70_82%)] md:min-h-screen relative overflow-clip'>
+			<div className='py-44 md:py-32 max-w-screen-xl mx-auto px-4 relative z-20'>
 				<div className='flex items-center justify-center'>
 					<Pill
 						textPrimary='Boxode have a new image.'
@@ -17,16 +17,16 @@ export default function Home() {
 						href='https://blog.boxode.org/'
 					/>
 				</div>
-				<div className='flex jusfity-center flex-col items-center'>
-					<Heading className='text-center mt-8 text-white text-pretty'>
+				<div className='flex justify-center flex-col items-center'>
+					<Heading className='text-center mt-8 text-white text-pretty text-2xl sm:text-3xl md:text-5xl'>
 						Elevate your business with cutting-edge technology solutions.
 					</Heading>
-					<Paragraph className='text-gray-300 mt-8 max-w-screen-md text-center text-lg md:text-xl'>
+					<Paragraph className='text-gray-300 mt-8 max-w-screen-md text-center text-base md:text-lg lg:text-xl'>
 						We believe in combining innovative design, sustainable practices,
 						and exceptional technology to bring your vision to life.
 					</Paragraph>
 				</div>
-				<div className='flex items-center justify-center gap-x-10 mt-16'>
+				<div className='hidden md:flex items-center justify-center gap-x-10 mt-16'>
 					<Link
 						href='/contact'
 						aria-label='Contact us for more information about a project/product'
