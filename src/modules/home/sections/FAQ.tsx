@@ -10,7 +10,7 @@ export default function FAQ() {
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 				<div className="flex flex-col lg:flex-row gap-16 items-center">
 					<div className="w-full lg:w-1/2 relative order-2 lg:order-1">
-						<div className="relative z-10 animate-scale">
+						<div className="relative z-10 animate-scale hidden md:block">
 							<img alt="Astronaut in space suit floating" loading="lazy" decoding="async" className="w-full max-w-lg mx-auto object-contain drop-shadow-[0_0_50px_rgba(34,211,238,0.2)]" src="/img/astronaut.png" style={{ maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }} />
 							<div className="absolute top-1/4 -left-4 p-3 bg-slate-900/80 backdrop-blur-md border border-cyan-500/30 rounded-lg text-xs font-mono text-cyan-400 hidden sm:block">
 								<div className="flex items-center gap-2 mb-1">
