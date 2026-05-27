@@ -1,7 +1,6 @@
 'use client'
 import { Paragraph, Subheading } from '@/core/design-system/Text'
 import { useInView } from 'react-intersection-observer'
-import Rocket from '@/core/components/ui/icons/rocket'
 import { InteractiveHoverButton } from '@/core/components/ui/interactive-button'
 
 export default function Prefooter() {
