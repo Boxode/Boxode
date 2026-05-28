@@ -164,18 +164,13 @@ export default function Solutions() {
 									className='text-white'
 								/>
 								<TechPill
-									text='Next.js'
-									image='/technologies/nextjs.svg'
+									text='Expo'
+									image='/technologies/expo.svg'
 									className='text-white'
 								/>
 								<TechPill
-									text='Astro'
-									image='/technologies/astro.svg'
-									className='text-white'
-								/>
-								<TechPill
-									text='Typescript'
-									image='/technologies/typescript.svg'
+									text='Kotlin'
+									image='/technologies/kotlin.svg'
 									className='text-white'
 								/>
 							</div>
