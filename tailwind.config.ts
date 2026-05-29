@@ -14,7 +14,8 @@ export default {
 			fontFamily: {
 				accent: ['Albert Sans Variable', 'system-ui', 'sans-serif'],
 				display: ['Urbanist Variable', 'system-ui', 'sans-serif'],
-				heading: ['Urbanist Variable', 'system-ui', 'sans-serif']
+				heading: ['Urbanist Variable', 'system-ui', 'sans-serif'],
+				testimonial: ['Caveat Variable', 'cursive', 'sans-serif']
 			},
 			animation: {
 				'shiny-text': 'shiny-text 6s infinite',
