@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@fontsource-variable/albert-sans": "^5.2.8",
+		"@fontsource-variable/caveat": "^5.2.8",
 		"@fontsource-variable/urbanist": "^5.2.7",
 		"@radix-ui/react-collapsible": "^1.1.12",
 		"@radix-ui/react-dialog": "^1.1.15",

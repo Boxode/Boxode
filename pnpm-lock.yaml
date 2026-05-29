@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/albert-sans':
         specifier: ^5.2.8
         version: 5.2.8
+      '@fontsource-variable/caveat':
+        specifier: ^5.2.8
+        version: 5.2.8
       '@fontsource-variable/urbanist':
         specifier: ^5.2.7
         version: 5.2.7
@@ -251,6 +254,9 @@ packages:
 
   '@fontsource-variable/albert-sans@5.2.8':
     resolution: {integrity: sha512-hDtxW/K8gj8y+42BvH50UUIgpY7oriWXi+79Aam0MN+BIwk2CyN3kI/NP37e39PvC1625UFHEyBi48IcMy3DiA==}
+
+  '@fontsource-variable/caveat@5.2.8':
+    resolution: {integrity: sha512-Iv+G8xn0pKG7RtanBmYGMjIfkO819N13LXZBwmRVcgfJvJwKVom/v3KT9pwANXTSoUbPeRp228twRDK7hcabLw==}
 
   '@fontsource-variable/urbanist@5.2.7':
     resolution: {integrity: sha512-OYeUoBQhwm3pbXG5yUxq1omO9H64Dx1eKxldKYOztrf+8GFG1vu3FP/zZpmFOwtgsPj2h6JYHX9VVWopSxvOyQ==}
@@ -2931,6 +2937,8 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource-variable/albert-sans@5.2.8': {}
+
+  '@fontsource-variable/caveat@5.2.8': {}
 
   '@fontsource-variable/urbanist@5.2.7': {}
 
