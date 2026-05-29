@@ -97,6 +97,20 @@ export default function FAQ() {
 									</p>
 								</div>
 							</details>
+							<details className="group relative bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 open:bg-slate-800/60 open:border-cyan-500/50 hover:border-white/10">
+								<summary className="flex items-center justify-between p-6 cursor-pointer list-none text-white font-medium select-none focus:outline-none">
+									<Paragraph className="flex items-center gap-4 text-lg">
+										<span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 text-cyan-400 text-sm border border-white/5 group-hover:border-cyan-500/30 transition-colors">05</span>
+										Why can't I create an account?
+									</Paragraph>
+									<Arrow className="text-slate-500 group-open:text-cyan-400 transition-transform duration-300 group-open:rotate-180 size-5" stroke="currentColor" color="currentColor" />
+								</summary>
+								<div className="px-6 pb-6 pt-0 text-slate-300 leading-relaxed pl-[4.5rem]">
+									<p className="font-ASRegular text-balance">
+										Sign-in and account creation for this product are currently limited to Boxode clients. This helps us maintain better control over each project's process, track progress more closely, and keep communication with every client more direct and personal. Soon, users who are not yet clients will also be able to create an account to submit a request for a Boxode product or service.
+									</p>
+								</div>
+							</details>
 						</div>
 					</div>
 				</div>
