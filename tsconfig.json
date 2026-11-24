@@ -25,18 +25,6 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "@/core/*": [
-        "./src/modules/core/*"
-      ],
-      "@/home/*": [
-        "./src/modules/home/*"
-      ],
-      "@/lib/*": [
-        "./src/modules/core/lib/*"
-      ],
-      "@/assets/*": [
-        "./src/assets/*"
       ]
     }
   },
