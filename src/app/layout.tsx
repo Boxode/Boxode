@@ -1,89 +1,129 @@
-import { Header } from '@/core/components/Header'
-import './globals.css'
-import Footer from '@/core/components/Footer'
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, JetBrains_Mono, Space_Grotesk, Syne } from "next/font/google";
+import { Navbar } from "@/features/layout/navigation/Navbar";
+import { Footer } from "@/features/layout/footer/Footer";
+import { CosmicCursorGlow } from "@/components/ui/CosmicCursorGlow";
+import { QualityTierProvider } from "@/providers/QualityTierProvider";
+import "./globals.css";
 
-export default async function RootLayout({
-	children
+const spaceGrotesk = Space_Grotesk({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const syne = Syne({
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-syne",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://boxode.org"),
+  title: {
+    default: "Boxode — Open-Source Software & Developer Tools",
+    template: "%s | Boxode",
+  },
+  description:
+    "Boxode is an independent open-source software division crafting architectural UI primitives, local-first applications, and privacy-respecting creative tools.",
+  keywords: [
+    "Boxode",
+    "boxode.org",
+    "open source",
+    "developer tools",
+    "DuneUI",
+    "DuneUI Icons",
+    "ClearCut Studio",
+    "Looma One",
+    "local-first software",
+    "Tailwind CSS v4",
+    "WebAssembly",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon/favicon.ico" },
+      { url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/favicon/site.webmanifest",
+  openGraph: {
+    type: "website",
+    url: "https://boxode.org",
+    siteName: "Boxode",
+    title: "Boxode — Open-Source Software & Developer Tools",
+    description:
+      "Independent open-source division building architectural UI primitives, local-first apps, and privacy-respecting creative tools.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@BoxodeHQ",
+    title: "Boxode — Open-Source Software & Developer Tools",
+    description:
+      "Open-source software built for the next orbit. Zero lock-in, local-first, crafted in public.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#04060C",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({
+  children,
 }: Readonly<{ children: React.ReactNode }>) {
-	return (
-		<html lang='en'>
-			<head>
-				<meta charSet='utf-8' />
-				<meta name='viewport' content='width=device-width, initial-scale=1' />
-				<meta
-					name='keywords'
-					content='boxode, boxode.org, boxode open source software, boxode oss, boxode open source, boxode software, software, software development, software development company, software development services, software development company in mexico, web development, web development company, uiux development, uiux development company, uiux development company in mexico, uiux development services, uiux development services in mexico'
-				/>
-				<link
-					rel='shortcut icon'
-					href='/favicon/favicon.ico'
-					type='image/x-icon'
-				/>
-				<title>
-					Boxode | Elevate your business with cutting-edge technology solutions.
-				</title>
-				<meta
-					name='description'
-					content='Empowering businesses with cutting-edge technology solutions.'
-				/>
-				<link
-					rel='icon'
-					type='image/png'
-					href='/favicon/favicon-96x96.png'
-					sizes='96x96'
-				/>
-				<link rel='icon' type='image/svg+xml' href='/favicon/favicon.svg' />
-				<link
-					rel='apple-touch-icon'
-					sizes='180x180'
-					href='/favicon/apple-touch-icon.png'
-				/>
-				<meta name='apple-mobile-web-app-title' content='Boxode' />
-				<link rel='manifest' href='/favicon/site.webmanifest' />
+  return (
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${syne.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+    >
+      <body className="relative flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
+        <QualityTierProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[var(--z-skip)] focus:rounded-full focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#04060C]"
+          >
+            Skip to main content
+          </a>
 
-				<meta name='msapplication-TileColor' content='#000' />
-				<meta name='robots' content='index, follow' />
-				<meta name='theme-color' content='#000' />
-				<link rel='canonical' href='https://boxode.org/' />
-				<link rel='alternate' href='https://boxode.org/es' hrefLang='es-MX' />
-				<link rel='alternate' href='https://boxode.org/pt' hrefLang='pt-BR' />
-				<link rel='alternate' href='https://boxode.org/de' hrefLang='de-DE' />
-				<link rel='alternate' href='https://boxode.org/fr' hrefLang='fr-FR' />
-				<link rel='alternate' href='https://boxode.org' hrefLang='x-default' />
-				<meta name='apple-mobile-web-app-title' content='Boxode' />
-				<meta name='application-name' content='Boxode' />
-				<meta property='og:url' content='https://boxode.org/' />
-				<meta property='og:type' content='website' />
-				<meta property='og:title' content='Boxode' />
-				<meta
-					property='og:image'
-					content='https://res.cloudinary.com/dvjzjasfg/image/upload/v1691027399/Boxode_twitter_card_nxe9iu.png'
-				/>
-				<meta
-					property='og:description'
-					content='Empowering businesses with cutting-edge technology solutions.'
-				/>
-				<meta property='og:locate' content='es_MX' />
-				<meta property='og:site_name' content='Boxode' />
-				<meta name='twitter:card' content='summary_large_image' />
-				<meta name='twitter:site' content='@BoxodeHQ' />
-				<meta property='twitter:domain' content='boxode.org' />
-				<meta property='twitter:url' content='https://boxode.org' />
-				<meta name='twitter:title' content='Boxode' />
-				<meta
-					name='twitter:description'
-					content='A better way to build software.'
-				/>
-				<meta
-					name='twitter:image'
-					content='https://res.cloudinary.com/dvjzjasfg/image/upload/v1691027399/Boxode_twitter_card_nxe9iu.png'
-				/>
-			</head>
-			<body className='flex h-full flex-col'>
-				<Header />
-				<main className='flex-1'>{children}</main>
-				<Footer />
-			</body>
-		</html>
-	)
+          {/* Subtle cosmic grain layer */}
+          <div
+            aria-hidden="true"
+            className="cosmic-grain pointer-events-none fixed inset-0 z-[var(--z-starfield)]"
+          />
+          <CosmicCursorGlow />
+
+          <Navbar />
+          <main id="main-content" className="relative z-[var(--z-content)] flex-1">
+            {children}
+          </main>
+          <Footer />
+        </QualityTierProvider>
+      </body>
+    </html>
+  );
 }

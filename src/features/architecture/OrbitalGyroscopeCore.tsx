@@ -1,0 +1,172 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useQualityTier } from "@/providers/QualityTierProvider";
+import { useInView } from "@/lib/use-in-view";
+import { LAYER_THEME } from "./gyro-themes";
+
+const CX = 160;
+const CY = 160;
+const RX = 134;
+const RY = 58;
+const INNER_RX = 112;
+const INNER_RY = 46;
+
+const BACK_ARC = `M ${CX - RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY}`;
+const FRONT_ARC = `M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`;
+const INNER_BACK_ARC = `M ${CX - INNER_RX} ${CY} A ${INNER_RX} ${INNER_RY} 0 0 1 ${CX + INNER_RX} ${CY}`;
+const INNER_FRONT_ARC = `M ${CX + INNER_RX} ${CY} A ${INNER_RX} ${INNER_RY} 0 0 1 ${CX - INNER_RX} ${CY}`;
+
+export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { config } = useQualityTier();
+  const inView = useInView(rootRef, "120px");
+
+  const [theta, setTheta] = useState(0.45);
+  const [igniteKey, setIgniteKey] = useState(0);
+  const theme = LAYER_THEME[activeLayer] ?? LAYER_THEME[0];
+
+  useEffect(() => {
+    setIgniteKey((k) => k + 1);
+  }, [activeLayer]);
+
+  useEffect(() => {
+    if (!inView || config.targetFps === 0) return;
+
+    let frame = 0;
+    let lastTick = performance.now();
+    let lastRender = lastTick;
+    let angle = 0.45;
+    const minFrameMs = 1000 / config.targetFps;
+
+    const tick = (now: number) => {
+      frame = window.requestAnimationFrame(tick);
+      if (document.hidden || now - lastRender < minFrameMs) return;
+
+      const dt = Math.min(0.06, (now - lastTick) / 1000);
+      lastTick = now;
+      lastRender = now;
+      angle += dt * 1.05;
+      setTheta(angle);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [inView, config.targetFps]);
+
+  const mx = CX + RX * Math.cos(theta);
+  const my = CY + RY * Math.sin(theta);
+  const isFront = Math.sin(theta) >= 0;
+
+  const trailStart = theta - 0.78;
+  const tx1 = CX + RX * Math.cos(trailStart);
+  const ty1 = CY + RY * Math.sin(trailStart);
+  const trailPath = `M ${tx1.toFixed(1)} ${ty1.toFixed(1)} A ${RX} ${RY} 0 0 1 ${mx.toFixed(1)} ${my.toFixed(1)}`;
+
+  const dashOffset = (-theta * 46).toFixed(1);
+  const innerDashOffset = (theta * 32).toFixed(1);
+  const tilt = (-16 + Math.sin(theta * 0.5) * 3).toFixed(2);
+  const backFilter = config.enableSvgGlowFilter ? "url(#coreRingGlowBack)" : undefined;
+  const frontFilter = config.enableSvgGlowFilter ? "url(#coreRingGlowFront)" : undefined;
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative mx-auto my-4 flex h-[310px] w-[310px] items-center justify-center sm:h-[320px] sm:w-[320px]"
+    >
+      {/* Celestial Astrolabe Reticle */}
+      <svg viewBox="0 0 320 320" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <circle cx={CX} cy={CY} r="148" fill="none" stroke={theme.hex} strokeOpacity="0.14" strokeWidth="1" strokeDasharray="2 7" />
+        <circle cx={CX} cy={CY} r="108" fill="none" stroke="rgba(237,241,247,0.06)" strokeWidth="1" />
+        <line x1={CX} y1="6" x2={CX} y2="16" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
+        <line x1={CX} y1="304" x2={CX} y2="314" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
+        <line x1="6" y1={CY} x2="16" y2={CY} stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
+        <line x1="304" y1={CY} x2="314" y2={CY} stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
+      </svg>
+
+      {config.targetFps > 0 && (
+        <span
+          key={igniteKey}
+          aria-hidden="true"
+          className="animate-plasma-ignite pointer-events-none absolute h-28 w-28 rounded-full border-2"
+          style={{ borderColor: theme.hex, boxShadow: `0 0 38px ${theme.glow}` }}
+        />
+      )}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-52 w-52 rounded-full blur-2xl transition-colors duration-700"
+        style={{ backgroundColor: theme.glow, opacity: 0.26 }}
+      />
+
+      {/* Rear Half of Orbital Ring */}
+      <svg viewBox="0 0 320 320" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible" aria-hidden="true">
+        {config.enableSvgGlowFilter && (
+          <defs>
+            <filter id="coreRingGlowBack" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        )}
+        <g transform={`rotate(${tilt} ${CX} ${CY})`}>
+          <path d={BACK_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.72" strokeWidth="2" filter={backFilter} />
+          <path d={BACK_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.95" strokeWidth="1.4" strokeDasharray="24 18" strokeDashoffset={dashOffset} />
+          <path d={INNER_BACK_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.1" strokeDasharray="6 8" strokeDashoffset={innerDashOffset} />
+          {!isFront && (
+            <g filter={backFilter}>
+              <path d={trailPath} fill="none" stroke={theme.highlight} strokeWidth="3" strokeLinecap="round" />
+              <circle cx={mx} cy={my} r="10" fill={theme.hex} opacity="0.45" />
+              <circle cx={mx} cy={my} r="4.5" fill="#FFFFFF" />
+            </g>
+          )}
+        </g>
+      </svg>
+
+      {/* Central Planetary Core */}
+      <div
+        className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-white/25 transition-all duration-700"
+        style={{
+          background: theme.gradient,
+          boxShadow: `0 0 60px -6px ${theme.glow}, inset -12px -14px 26px rgba(4,6,12,0.85)`,
+        }}
+      >
+        <svg viewBox="0 0 40 40" className="h-9 w-9 drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]">
+          <polygon points="20,4 35,12 20,20 5,12" fill="rgba(255,255,255,0.92)" />
+          <polygon points="5,12 20,20 20,36 5,28" fill="rgba(255,255,255,0.48)" />
+          <polygon points="35,12 20,20 20,36 35,28" fill="rgba(4,8,20,0.65)" />
+        </svg>
+      </div>
+
+      {/* Front Half of Orbital Ring */}
+      <svg viewBox="0 0 320 320" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden="true">
+        {config.enableSvgGlowFilter && (
+          <defs>
+            <filter id="coreRingGlowFront" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        )}
+        <g transform={`rotate(${tilt} ${CX} ${CY})`}>
+          <path d={FRONT_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.82" strokeWidth="2.1" filter={frontFilter} />
+          <path d={FRONT_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.98" strokeWidth="1.5" strokeDasharray="24 18" strokeDashoffset={dashOffset} />
+          <path d={INNER_FRONT_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.52" strokeWidth="1.1" strokeDasharray="6 8" strokeDashoffset={innerDashOffset} />
+          {isFront && (
+            <g filter={frontFilter}>
+              <path d={trailPath} fill="none" stroke={theme.highlight} strokeWidth="3.2" strokeLinecap="round" />
+              <circle cx={mx} cy={my} r="12" fill={theme.hex} opacity="0.48" />
+              <circle cx={mx} cy={my} r="5.2" fill="#FFFFFF" />
+            </g>
+          )}
+        </g>
+      </svg>
+    </div>
+  );
+}

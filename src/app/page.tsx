@@ -1,20 +1,21 @@
-import Hero from '@/modules/home/sections/Hero'
-import WhyUs from '@/modules/home/sections/WhyUs'
-import Solutions from '@/modules/home/sections/Solutions'
-import Prefooter from '@/modules/home/sections/Prefooter'
-import Roadmap from '@/modules/home/sections/Roadmap'
-import FAQ from '@/modules/home/sections/FAQ'
-import './globals.css'
+import { HeroSection } from "@/features/hero/HeroSection";
+import { EcosystemSection } from "@/features/ecosystem/EcosystemSection";
+import { ArchitectureSection } from "@/features/architecture/ArchitectureSection";
+import { ManifestoSection } from "@/features/manifesto/ManifestoSection";
+import { RoadmapSection } from "@/features/roadmap/RoadmapSection";
+import { CommunitySection } from "@/features/community/CommunitySection";
+import { OrbitalTelemetryRail } from "@/components/ui/OrbitalTelemetryRail";
 
-export default function Home() {
-	return (
-		<>
-			<Hero />
-			<WhyUs />
-			<Solutions />
-			<Roadmap />
-			<FAQ />
-			<Prefooter />
-		</>
-	)
+export default function HomePage() {
+  return (
+    <>
+      <OrbitalTelemetryRail />
+      <HeroSection />
+      <EcosystemSection />
+      <ArchitectureSection />
+      <ManifestoSection />
+      <RoadmapSection />
+      <CommunitySection />
+    </>
+  );
 }

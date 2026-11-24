@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Boxode — Cosmic Aerospace Design Tokens (Single Source of Truth)
+   Colors behave as emitted light over a deep orbital void (#04060C).
+   ========================================================================== */
+
+:root {
+  /* Deep Space Surfaces */
+  --bg: #04060c;
+  --bg-elevated: #080c17;
+  --bg-panel: rgba(9, 14, 26, 0.78);
+  --surface: rgba(237, 241, 247, 0.035);
+  --surface-hover: rgba(237, 241, 247, 0.065);
+  --surface-strong: rgba(13, 20, 36, 0.88);
+
+  /* Typography Ink */
+  --text: #edf1f7;
+  --muted: #8492a9;
+  --muted-strong: #b6c2d6;
+
+  /* Boxode Signature Light Spectrum */
+  --cyan: #38bdf8;
+  --cyan-bright: #67e8f9;
+  --cyan-glow: rgba(56, 189, 248, 0.28);
+  --horizon: #1c4d70;
+  --horizon-deep: #0e2740;
+
+  --emerald: #10b981;
+  --emerald-bright: #6ee7b7;
+  --emerald-glow: rgba(16, 185, 129, 0.26);
+
+  --violet: #818cf8;
+  --violet-bright: #c4b5fd;
+  --violet-glow: rgba(129, 140, 248, 0.26);
+
+  --amber: #f59e0b;
+  --amber-bright: #fde68a;
+  --amber-glow: rgba(245, 158, 11, 0.24);
+
+  --starlight: #f8fafc;
+  --starlight-warm: #fff3db;
+
+  /* Hairlines & Specular Refraction */
+  --border-subtle: rgba(237, 241, 247, 0.09);
+  --border-medium: rgba(237, 241, 247, 0.16);
+  --border-bright: rgba(237, 241, 247, 0.26);
+  --border-cyan: rgba(56, 189, 248, 0.34);
+
+  /* Radii & Spacing */
+  --container-max: 1240px;
+  --nav-height: 68px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-orbital: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-fluid: 600ms;
+
+  /* Z-index Scale */
+  --z-starfield: 0;
+  --z-content: 10;
+  --z-navbar: 40;
+  --z-modal: 50;
+  --z-skip: 60;
+}

@@ -1,41 +1,292 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-display: var(--font-syne), var(--font-space-grotesk), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
 @layer base {
-	@font-face {
-		font-family: 'Albert Sans Variable';
-		font-style: normal;
-		font-display: swap;
-		font-weight: 100 900;
-		src: url(@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2) format('woff2-variations');
-	}
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
 
-	@font-face {
-  font-family: 'Urbanist Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2) format('woff2-variations');
-	}
-@font-face {
-	font-family: 'Caveat Variable';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400 700;
-	src: url(@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2) format('woff2-variations');
-}
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-syne), var(--font-space-grotesk), sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-.bg-linear-to-b {
-	background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+/* Subtle cosmic film grain */
+.cosmic-grain {
+  background-image:
+    radial-gradient(rgba(125, 211, 252, 0.35) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(237, 241, 247, 0.25) 0.5px, transparent 0.5px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+  opacity: 0.045;
 }
 
-body {
-	background-color: #000;
+/* Architectural Swiss telemetry grid */
+.orbital-grid {
+  background-image:
+    linear-gradient(to right, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-::selection {
-	background-color: #1c4d70;
-	color: #fff;
+/* Liquid Glass Panel — smoked cosmic obsidian + top specular refraction */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    158deg,
+    rgba(13, 21, 38, 0.84) 0%,
+    rgba(7, 11, 22, 0.9) 55%,
+    rgba(11, 16, 30, 0.86) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 24px 64px -22px rgba(2, 4, 10, 0.94);
+}
+
+/* Beacon pulse */
+@keyframes orbital-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+}
+
+.orbital-beacon {
+  animation: orbital-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cyan-beacon {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+  }
+}
+
+.orbital-beacon-cyan {
+  animation: cyan-beacon 2.4s ease-in-out infinite;
+}
+
+/* Orbital rings */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin 60s linear infinite reverse;
+}
+
+/* Horizon atmospheric shimmer */
+@keyframes horizon-breathe {
+  0%, 100% {
+    opacity: 0.86;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.015);
+  }
+}
+
+.horizon-glow {
+  animation: horizon-breathe 8s ease-in-out infinite;
+}
+
+/* Shooting stars / cosmic meteors */
+@keyframes cosmic-meteor {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  32% {
+    transform: translate3d(-460px, 245px, 0) rotate(-28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-460px, 245px, 0) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+.animate-cosmic-meteor {
+  animation: cosmic-meteor var(--meteor-duration, 9s) cubic-bezier(0.2, 0.8, 0.4, 1) var(--meteor-delay, 0s) infinite;
+}
+
+/* Traveling light thread along SVG paths */
+@keyframes thread-flow {
+  0% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-thread-flow {
+  stroke-dasharray: 48 212;
+  animation: thread-flow 3.6s linear infinite;
+}
+
+/* Laser scanner sweep for WASM / ClearCut preview */
+@keyframes scanner-sweep {
+  0%, 100% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-scanner-sweep {
+  animation: scanner-sweep 4.2s ease-in-out infinite;
+}
+
+/* Plasma ignition ring pulse */
+@keyframes plasma-ignite {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-plasma-ignite {
+  animation: plasma-ignite 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Radar ping */
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ping {
+  animation: radar-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Shimmer bar */
+@keyframes telemetry-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-telemetry-scan {
+  animation: telemetry-scan 2.8s ease-in-out infinite;
+}
+
+/* Automatic GPU relief for low-resource PCs (detected via QualityTierProvider) */
+html[data-quality="low"] .liquid-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(8, 13, 25, 0.96);
+  box-shadow: 0 12px 30px -16px rgba(2, 4, 10, 0.85);
+}
+
+html[data-quality="low"] .cosmic-grain,
+html[data-quality="low"] .animate-cosmic-meteor {
+  display: none !important;
+}
+
+html[data-quality="low"] .orbital-beacon,
+html[data-quality="low"] .orbital-beacon-cyan,
+html[data-quality="low"] .animate-orbit-slow,
+html[data-quality="low"] .animate-orbit-reverse,
+html[data-quality="low"] .horizon-glow,
+html[data-quality="low"] .animate-thread-flow,
+html[data-quality="low"] .animate-scanner-sweep,
+html[data-quality="low"] .animate-plasma-ignite,
+html[data-quality="low"] .animate-radar-ping,
+html[data-quality="low"] .animate-telemetry-scan {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbital-beacon,
+  .orbital-beacon-cyan,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .horizon-glow,
+  .animate-cosmic-meteor,
+  .animate-thread-flow,
+  .animate-scanner-sweep,
+  .animate-plasma-ignite,
+  .animate-radar-ping,
+  .animate-telemetry-scan {
+    animation: none !important;
+  }
 }
