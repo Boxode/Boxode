@@ -7,11 +7,11 @@ import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { CommandPalette } from "./CommandPalette";
 
 const NAV_LINKS = [
-  { label: "Ecosystem", href: "/#ecosystem" },
-  { label: "Architecture", href: "/#architecture" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Principles", href: "/#principles" },
+  { label: "Roadmap", href: "/#roadmap" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Branding", href: "/branding" },
 ];
 
 export function Navbar() {

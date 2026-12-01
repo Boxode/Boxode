@@ -30,10 +30,10 @@ export function Footer() {
           </div>
 
           <a
-            href="#hero"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(125,211,252,0.22)] bg-[#0A1730]/80 px-3 py-1 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--text)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--cyan-bright)]"
+            href="#overview"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(125,211,252,0.22)] bg-[#0A1730]/80 px-3 py-1 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--cyan-bright)]"
           >
-            <span>Return to Launchpad</span>
+            <span>Back to Top</span>
             <ArrowUp
               size={12}
               className="transition-transform duration-200 group-hover:-translate-y-0.5"
@@ -173,17 +173,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none mt-10 flex select-none justify-center overflow-hidden">
-          <span className="font-display text-[clamp(3.6rem,13vw,9.5rem)] font-extrabold leading-none tracking-[0.06em] bg-gradient-to-b from-[#BAE6FD]/22 via-[#38BDF8]/10 to-transparent bg-clip-text text-transparent">
+        <div aria-hidden="true" className="pointer-events-none mt-10 flex select-none justify-center overflow-hidden px-2">
+          <span className="w-full whitespace-nowrap text-center font-display text-[clamp(1.9rem,10.8vw,9rem)] font-extrabold leading-none tracking-[0.03em] sm:tracking-[0.06em] bg-gradient-to-b from-[#BAE6FD]/22 via-[#38BDF8]/10 to-transparent bg-clip-text text-transparent">
             BOXODE
           </span>
         </div>
       </div>
 
       <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 pb-8 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[rgba(125,211,252,0.18)] pt-6 text-center font-mono text-[0.68rem] text-[#B6C7DE] sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[rgba(125,211,252,0.18)] pt-6 text-center font-mono text-xs text-[#B6C7DE] sm:flex-row sm:text-left">
           <p>© {year} Boxode Open-Source Division · boxode.org</p>
-          <p className="text-[var(--cyan-bright)]">CRAFTED IN PUBLIC · ZERO LOCK-IN · DEEP ORBIT</p>
+          <p className="text-[var(--cyan-bright)]">BUILT IN PUBLIC · MIT &amp; OPEN CORE · BOXODE.ORG</p>
         </div>
       </div>
 

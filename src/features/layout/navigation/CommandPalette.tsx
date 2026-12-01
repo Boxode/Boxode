@@ -10,8 +10,9 @@ interface CommandPaletteProps {
 }
 
 const NAV_COMMANDS = [
-  { id: "nav-ecosystem", label: "Ecosystem Constellation", hint: "/#ecosystem", href: "/#ecosystem" },
-  { id: "nav-architecture", label: "Unified Architecture", hint: "/#architecture", href: "/#architecture" },
+  { id: "nav-projects", label: "Projects (Constellation)", hint: "/#projects", href: "/#projects" },
+  { id: "nav-principles", label: "Principles & Architecture", hint: "/#principles", href: "/#principles" },
+  { id: "nav-roadmap", label: "Public Roadmap (Mission Log)", hint: "/#roadmap", href: "/#roadmap" },
   { id: "nav-blog", label: "Blog & Engineering Log", hint: "/blog", href: "/blog" },
   { id: "nav-about", label: "About Boxode", hint: "/about", href: "/about" },
   { id: "nav-branding", label: "Branding & Press Kit", hint: "/branding", href: "/branding" },
@@ -24,20 +25,44 @@ const NAV_COMMANDS = [
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setQuery("");
       const timer = setTimeout(() => inputRef.current?.focus(), 40);
       return () => clearTimeout(timer);
+    } else if (previousFocusRef.current) {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
     }
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -81,6 +106,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-medium)] bg-[#070B14]/95 shadow-[0_32px_100px_-20px_rgba(0,0,0,0.95)]"
         onClick={(e) => e.stopPropagation()}
       >

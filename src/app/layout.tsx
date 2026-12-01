@@ -71,16 +71,16 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://boxode.org",
     siteName: "Boxode",
-    title: "Boxode — Open-Source Software & Developer Tools",
+    title: "Boxode — Open-Source UI Primitives & Local-First Apps",
     description:
-      "Independent open-source division building architectural UI primitives, local-first apps, and privacy-respecting creative tools.",
+      "DuneUI components for Tailwind CSS v4, 1,818 SVG icons, ClearCut Studio (WASM + BYOK AI), and Looma One (Rust + Tauri v2).",
   },
   twitter: {
     card: "summary_large_image",
     site: "@BoxodeHQ",
-    title: "Boxode — Open-Source Software & Developer Tools",
+    title: "Boxode — Open-Source UI Primitives & Local-First Apps",
     description:
-      "Open-source software built for the next orbit. Zero lock-in, local-first, crafted in public.",
+      "Open-source Tailwind v4 primitives, 1,818 SVG icons, and local-first apps built in public.",
   },
   robots: {
     index: true,

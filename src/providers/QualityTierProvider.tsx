@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import {
   detectQualityTier,
   TIER_CONFIG,
@@ -69,9 +70,11 @@ export function QualityTierProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <QualityTierContext.Provider value={value}>
-      {children}
-    </QualityTierContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <QualityTierContext.Provider value={value}>
+        {children}
+      </QualityTierContext.Provider>
+    </MotionConfig>
   );
 }
 
