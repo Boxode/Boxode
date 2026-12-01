@@ -6,7 +6,7 @@ import { CosmicMeteors } from "@/components/ui/CosmicMeteors";
 import { OrbitalUniverseCanvas } from "./three/OrbitalUniverseCanvas";
 import { HeroTelemetryRail } from "./HeroTelemetryRail";
 import { HeroHeadline } from "./HeroHeadline";
-import { HeroMissionConsole } from "./HeroMissionConsole";
+import { HeroQuickLaunch } from "./HeroQuickLaunch";
 import { HeroPlanetaryHorizon } from "./HeroPlanetaryHorizon";
 
 export function HeroSection() {
@@ -16,8 +16,8 @@ export function HeroSection() {
 
   return (
     <section
-      id="hero"
-      className="relative overflow-clip bg-[linear-gradient(180deg,#03050a_0%,#050b18_42%,#0b1e36_78%,#13395d_100%)] pt-28 pb-36 sm:pt-32 sm:pb-44 lg:pt-36 lg:pb-52"
+      id="overview"
+      className="relative overflow-clip bg-[linear-gradient(180deg,#03050a_0%,#050b18_42%,#0b1e36_78%,#13395d_100%)] pt-28 pb-36 sm:pt-32 sm:pb-44 lg:pt-36 lg:pb-48"
     >
       <OrbitalUniverseCanvas activeAura={activeProject.aura} />
       <CosmicMeteors />
@@ -34,10 +34,7 @@ export function HeroSection() {
       <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
         <HeroTelemetryRail />
         <HeroHeadline />
-        <HeroMissionConsole
-          activeProject={activeProject}
-          onSelectProject={setSelectedId}
-        />
+        <HeroQuickLaunch activeId={activeProject.id} onHighlight={setSelectedId} />
       </div>
 
       <HeroPlanetaryHorizon />
