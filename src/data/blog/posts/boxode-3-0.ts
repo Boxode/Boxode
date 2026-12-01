@@ -46,12 +46,12 @@ export const boxode30Post: BlogPost = {
             "606 sculpted geometric SVG glyphs across 16 categories and 3 visual styles (1,818 standalone SVG files), optically balanced on a strict 24×24 grid.",
         },
         {
-          lead: "ClearCut Studio (studio.fabianh.me)",
+          lead: "ClearCut Studio (ccut.app)",
           detail:
             "A 100% local, privacy-first web & PWA image editor powered by WebAssembly and on-device ONNX inference, integrating our Bring-Your-Own-Key (BYOK) multi-provider AI studio with zero cloud file uploads.",
         },
         {
-          lead: "Looma One (looma.one)",
+          lead: "Looma One (getlooma.one)",
           detail:
             "An offline-first cross-platform productivity suite pairing a native Rust + Tauri v2 backend with a custom React canvas engine for Docs, Sheets, and Slides.",
         },

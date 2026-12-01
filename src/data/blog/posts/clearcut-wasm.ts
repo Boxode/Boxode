@@ -12,9 +12,9 @@ export const clearcutWasmPost: BlogPost = {
   aura: "emerald",
   repoUrl: "https://github.com/FabianHermar/clearcut-studio",
   issuesUrl: "https://github.com/FabianHermar/clearcut-studio/issues",
-  liveUrl: "https://studio.fabianh.me",
+  liveUrl: "https://ccut.app",
   tldr: [
-    "ClearCut Studio runs live in your browser at studio.fabianh.me (and as an installable offline-capable PWA)—no account or local setup required.",
+    "ClearCut Studio runs live in your browser at ccut.app (and as an installable offline-capable PWA)—no account or local setup required.",
     "Background removal and image editing execute 100% on-device via WebAssembly and local ONNX inference—zero files are ever uploaded to a server.",
     "Our BYOK multi-provider AI image studio is integrated directly into ClearCut Studio, with API keys stored strictly in local browser storage.",
   ],
@@ -68,7 +68,7 @@ export const clearcutWasmPost: BlogPost = {
       id: "how-to-use-clearcut",
       heading: "How to Use ClearCut Studio (Web App, PWA & Contributing)",
       paragraphs: [
-        "You don't need to clone a repository or install anything to use ClearCut Studio—just open studio.fabianh.me in any modern browser, drop an image, and start editing immediately with zero sign-up.",
+        "You don't need to clone a repository or install anything to use ClearCut Studio—just open ccut.app in any modern browser, drop an image, and start editing immediately with zero sign-up.",
         "If you want a dedicated desktop or mobile app experience with offline access, you can also install ClearCut Studio as a Progressive Web App (PWA) directly from your browser's address bar. For open-source contributors who want to inspect the source or submit pull requests, the repository runs locally with pnpm:",
       ],
       codeTitle: "terminal — optional local setup for contributors",
