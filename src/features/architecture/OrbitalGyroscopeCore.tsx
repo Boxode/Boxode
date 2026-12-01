@@ -17,12 +17,30 @@ const FRONT_ARC = `M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`;
 const INNER_BACK_ARC = `M ${CX - INNER_RX} ${CY} A ${INNER_RX} ${INNER_RY} 0 0 1 ${CX + INNER_RX} ${CY}`;
 const INNER_FRONT_ARC = `M ${CX + INNER_RX} ${CY} A ${INNER_RX} ${INNER_RY} 0 0 1 ${CX - INNER_RX} ${CY}`;
 
+/**
+ * Zero-rerender 3D-occluded Orbital Gyroscope Core:
+ * Updates all orbital ring dashes, tilt, and satellite positions via direct SVG ref mutation.
+ */
 export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const backTiltRef = useRef<SVGGElement>(null);
+  const frontTiltRef = useRef<SVGGElement>(null);
+  const backDashRef = useRef<SVGPathElement>(null);
+  const frontDashRef = useRef<SVGPathElement>(null);
+  const innerBackDashRef = useRef<SVGPathElement>(null);
+  const innerFrontDashRef = useRef<SVGPathElement>(null);
+  const backSatGroupRef = useRef<SVGGElement>(null);
+  const frontSatGroupRef = useRef<SVGGElement>(null);
+  const backTrailRef = useRef<SVGPathElement>(null);
+  const frontTrailRef = useRef<SVGPathElement>(null);
+  const backHaloRef = useRef<SVGCircleElement>(null);
+  const backCoreRef = useRef<SVGCircleElement>(null);
+  const frontHaloRef = useRef<SVGCircleElement>(null);
+  const frontCoreRef = useRef<SVGCircleElement>(null);
+  const angleRef = useRef(0.45);
+
   const { config } = useQualityTier();
   const inView = useInView(rootRef, "120px");
-
-  const [theta, setTheta] = useState(0.45);
   const [igniteKey, setIgniteKey] = useState(0);
   const theme = LAYER_THEME[activeLayer] ?? LAYER_THEME[0];
 
@@ -30,13 +48,50 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
     setIgniteKey((k) => k + 1);
   }, [activeLayer]);
 
+  const applyAngleToDom = (theta: number) => {
+    const mx = (CX + RX * Math.cos(theta)).toFixed(1);
+    const my = (CY + RY * Math.sin(theta)).toFixed(1);
+    const isFront = Math.sin(theta) >= 0;
+
+    const trailStart = theta - 0.78;
+    const tx1 = (CX + RX * Math.cos(trailStart)).toFixed(1);
+    const ty1 = (CY + RY * Math.sin(trailStart)).toFixed(1);
+    const trailD = `M ${tx1} ${ty1} A ${RX} ${RY} 0 0 1 ${mx} ${my}`;
+
+    const dashOffset = (-theta * 46).toFixed(1);
+    const innerDashOffset = (theta * 32).toFixed(1);
+    const tiltAttr = `rotate(${(-16 + Math.sin(theta * 0.5) * 3).toFixed(2)} ${CX} ${CY})`;
+
+    backTiltRef.current?.setAttribute("transform", tiltAttr);
+    frontTiltRef.current?.setAttribute("transform", tiltAttr);
+    backDashRef.current?.setAttribute("stroke-dashoffset", dashOffset);
+    frontDashRef.current?.setAttribute("stroke-dashoffset", dashOffset);
+    innerBackDashRef.current?.setAttribute("stroke-dashoffset", innerDashOffset);
+    innerFrontDashRef.current?.setAttribute("stroke-dashoffset", innerDashOffset);
+
+    if (backSatGroupRef.current) backSatGroupRef.current.style.opacity = isFront ? "0" : "1";
+    if (frontSatGroupRef.current) frontSatGroupRef.current.style.opacity = isFront ? "1" : "0";
+
+    backTrailRef.current?.setAttribute("d", trailD);
+    frontTrailRef.current?.setAttribute("d", trailD);
+    [backHaloRef.current, backCoreRef.current, frontHaloRef.current, frontCoreRef.current].forEach(
+      (el) => {
+        el?.setAttribute("cx", mx);
+        el?.setAttribute("cy", my);
+      }
+    );
+  };
+
+  useEffect(() => {
+    applyAngleToDom(angleRef.current);
+  }, []);
+
   useEffect(() => {
     if (!inView || config.targetFps === 0) return;
 
     let frame = 0;
     let lastTick = performance.now();
     let lastRender = lastTick;
-    let angle = 0.45;
     const minFrameMs = 1000 / config.targetFps;
 
     const tick = (now: number) => {
@@ -46,35 +101,22 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
       const dt = Math.min(0.06, (now - lastTick) / 1000);
       lastTick = now;
       lastRender = now;
-      angle += dt * 1.05;
-      setTheta(angle);
+      angleRef.current += dt * 1.05;
+      applyAngleToDom(angleRef.current);
     };
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
   }, [inView, config.targetFps]);
 
-  const mx = CX + RX * Math.cos(theta);
-  const my = CY + RY * Math.sin(theta);
-  const isFront = Math.sin(theta) >= 0;
-
-  const trailStart = theta - 0.78;
-  const tx1 = CX + RX * Math.cos(trailStart);
-  const ty1 = CY + RY * Math.sin(trailStart);
-  const trailPath = `M ${tx1.toFixed(1)} ${ty1.toFixed(1)} A ${RX} ${RY} 0 0 1 ${mx.toFixed(1)} ${my.toFixed(1)}`;
-
-  const dashOffset = (-theta * 46).toFixed(1);
-  const innerDashOffset = (theta * 32).toFixed(1);
-  const tilt = (-16 + Math.sin(theta * 0.5) * 3).toFixed(2);
   const backFilter = config.enableSvgGlowFilter ? "url(#coreRingGlowBack)" : undefined;
   const frontFilter = config.enableSvgGlowFilter ? "url(#coreRingGlowFront)" : undefined;
 
   return (
     <div
       ref={rootRef}
-      className="relative mx-auto my-4 flex h-[310px] w-[310px] items-center justify-center sm:h-[320px] sm:w-[320px]"
+      className="relative mx-auto my-4 flex aspect-square w-full max-w-[260px] items-center justify-center sm:max-w-[315px]"
     >
-      {/* Celestial Astrolabe Reticle */}
       <svg viewBox="0 0 320 320" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <circle cx={CX} cy={CY} r="148" fill="none" stroke={theme.hex} strokeOpacity="0.14" strokeWidth="1" strokeDasharray="2 7" />
         <circle cx={CX} cy={CY} r="108" fill="none" stroke="rgba(237,241,247,0.06)" strokeWidth="1" />
@@ -112,17 +154,15 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
             </filter>
           </defs>
         )}
-        <g transform={`rotate(${tilt} ${CX} ${CY})`}>
+        <g ref={backTiltRef}>
           <path d={BACK_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.72" strokeWidth="2" filter={backFilter} />
-          <path d={BACK_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.95" strokeWidth="1.4" strokeDasharray="24 18" strokeDashoffset={dashOffset} />
-          <path d={INNER_BACK_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.1" strokeDasharray="6 8" strokeDashoffset={innerDashOffset} />
-          {!isFront && (
-            <g filter={backFilter}>
-              <path d={trailPath} fill="none" stroke={theme.highlight} strokeWidth="3" strokeLinecap="round" />
-              <circle cx={mx} cy={my} r="10" fill={theme.hex} opacity="0.45" />
-              <circle cx={mx} cy={my} r="4.5" fill="#FFFFFF" />
-            </g>
-          )}
+          <path ref={backDashRef} d={BACK_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.95" strokeWidth="1.4" strokeDasharray="24 18" />
+          <path ref={innerBackDashRef} d={INNER_BACK_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.1" strokeDasharray="6 8" />
+          <g ref={backSatGroupRef} filter={backFilter}>
+            <path ref={backTrailRef} fill="none" stroke={theme.highlight} strokeWidth="3" strokeLinecap="round" />
+            <circle ref={backHaloRef} r="10" fill={theme.hex} opacity="0.45" />
+            <circle ref={backCoreRef} r="4.5" fill="#FFFFFF" />
+          </g>
         </g>
       </svg>
 
@@ -154,17 +194,15 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
             </filter>
           </defs>
         )}
-        <g transform={`rotate(${tilt} ${CX} ${CY})`}>
+        <g ref={frontTiltRef}>
           <path d={FRONT_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.82" strokeWidth="2.1" filter={frontFilter} />
-          <path d={FRONT_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.98" strokeWidth="1.5" strokeDasharray="24 18" strokeDashoffset={dashOffset} />
-          <path d={INNER_FRONT_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.52" strokeWidth="1.1" strokeDasharray="6 8" strokeDashoffset={innerDashOffset} />
-          {isFront && (
-            <g filter={frontFilter}>
-              <path d={trailPath} fill="none" stroke={theme.highlight} strokeWidth="3.2" strokeLinecap="round" />
-              <circle cx={mx} cy={my} r="12" fill={theme.hex} opacity="0.48" />
-              <circle cx={mx} cy={my} r="5.2" fill="#FFFFFF" />
-            </g>
-          )}
+          <path ref={frontDashRef} d={FRONT_ARC} fill="none" stroke={theme.highlight} strokeOpacity="0.98" strokeWidth="1.5" strokeDasharray="24 18" />
+          <path ref={innerFrontDashRef} d={INNER_FRONT_ARC} fill="none" stroke={theme.hex} strokeOpacity="0.52" strokeWidth="1.1" strokeDasharray="6 8" />
+          <g ref={frontSatGroupRef} filter={frontFilter}>
+            <path ref={frontTrailRef} fill="none" stroke={theme.highlight} strokeWidth="3.2" strokeLinecap="round" />
+            <circle ref={frontHaloRef} r="12" fill={theme.hex} opacity="0.48" />
+            <circle ref={frontCoreRef} r="5.2" fill="#FFFFFF" />
+          </g>
         </g>
       </svg>
     </div>

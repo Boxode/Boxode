@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { Cpu, ShieldCheck, Sparkles } from "lucide-react";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ARCHITECTURE_LAYERS, ECOSYSTEM_METRICS } from "@/data/ecosystem";
+import { ARCHITECTURE_LAYERS } from "@/data/ecosystem";
 import { LAYER_THEME, OBSERVATORY_STARS } from "./gyro-themes";
 import { OrbitalGyroscopeCore } from "./OrbitalGyroscopeCore";
 
-const EASE_ORBITAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const LAYER_ICONS = [Cpu, ShieldCheck, Sparkles];
 
+/**
+ * Consolidated Principles & Architecture section (merges previous Architecture + Manifesto
+ * into one focused section, featuring our single prominent ownership statement).
+ */
 export function ArchitectureSection() {
   const [activeLayer, setActiveLayer] = useState(0);
   const autoCycleRef = useRef(true);
@@ -32,42 +34,15 @@ export function ArchitectureSection() {
 
   return (
     <section
-      id="architecture"
-      className="relative z-[var(--z-content)] border-y border-[var(--border-subtle)] bg-[#050811]/75 py-24 sm:py-32"
+      id="principles"
+      className="relative z-[var(--z-content)] border-y border-[var(--border-subtle)] bg-[#050811]/75 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
-        <div className="mb-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {ECOSYSTEM_METRICS.map((metric, idx) => (
-            <motion.div
-              key={metric.label}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_ORBITAL }}
-              className="group relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[#060B16]/90 p-5 transition-colors hover:border-[var(--border-cyan)] sm:p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/50 to-transparent opacity-60 transition-opacity group-hover:opacity-100"
-              />
-              <div className="font-mono text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
-                {metric.value}
-              </div>
-              <div className="mt-2 text-sm font-medium text-[var(--muted-strong)]">
-                {metric.label}
-              </div>
-              <div className="mt-1 font-mono text-[0.68rem] text-[var(--muted)]">
-                {metric.detail}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
         <SectionHeader
-          eyebrow="Architecture // 02"
-          title="Built on a unified"
-          titleAccent="engineering standard."
-          description="Inspired by modern open-source collectives like VoidZero, Boxode applies an 80/20 design and engineering discipline: shared zero-lock-in foundations underneath, specialized tools on top."
+          eyebrow="02 // Core Architecture"
+          title="Own every line"
+          titleAccent="and every file."
+          description="Copy components directly into your repo, run image pipelines locally in WebAssembly, and store offline documents in open formats—no accounts, no proprietary runtimes, no cloud lock-in."
         />
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
@@ -96,10 +71,10 @@ export function ArchitectureSection() {
                             <Icon size={18} />
                           </span>
                           <div>
-                            <div className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+                            <div className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
                               {layer.code}
                             </div>
-                            <h3 className="text-lg font-medium text-[var(--text)]">
+                            <h3 className="text-lg font-bold text-[var(--text)]">
                               {layer.title}
                             </h3>
                           </div>
@@ -117,7 +92,7 @@ export function ArchitectureSection() {
                         {layer.specs.map((spec) => (
                           <span
                             key={spec}
-                            className="rounded-md border border-[var(--border-subtle)] bg-[#04070F] px-2.5 py-1 font-mono text-[0.65rem] text-[var(--muted-strong)]"
+                            className="rounded-md border border-[var(--border-subtle)] bg-[#04070F] px-2.5 py-1 font-mono text-xs text-[var(--muted-strong)]"
                           >
                             {spec}
                           </span>
@@ -133,7 +108,7 @@ export function ArchitectureSection() {
           <div className="lg:col-span-5">
             <LiquidGlassCard aura={ARCHITECTURE_LAYERS[activeLayer].accent} className="h-full">
               <div
-                className="relative flex h-full min-h-[430px] flex-col justify-between overflow-hidden p-6 transition-[background] duration-700 sm:p-7"
+                className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden p-6 transition-[background] duration-700 sm:p-7"
                 style={{ background: LAYER_THEME[activeLayer].nebula }}
               >
                 <div
@@ -156,11 +131,11 @@ export function ArchitectureSection() {
                   ))}
                 </div>
 
-                <div className="relative z-10 flex items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--muted-strong)]">
-                  <span>ORBITAL CORE // GYRO</span>
+                <div className="relative z-10 flex items-center justify-between font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted-strong)]">
+                  <span>Orbital Core</span>
                   <span className="inline-flex items-center gap-1.5 text-[var(--cyan-bright)]">
                     <span className="orbital-beacon-cyan h-1.5 w-1.5 rounded-full bg-[var(--cyan)]" />
-                    LAYER {ARCHITECTURE_LAYERS[activeLayer].index}
+                    Layer {ARCHITECTURE_LAYERS[activeLayer].index}
                   </span>
                 </div>
 
@@ -171,7 +146,7 @@ export function ArchitectureSection() {
                 <div className="relative z-10 rounded-[12px] border border-[rgba(237,241,247,0.14)] bg-[#040814]/82 p-4 font-mono text-xs backdrop-blur-md">
                   <div className="flex items-center justify-between text-[var(--muted)]">
                     <span>{ARCHITECTURE_LAYERS[activeLayer].code}</span>
-                    <span className="text-[var(--emerald-bright)]">ORBIT NOMINAL</span>
+                    <span className="text-[var(--emerald-bright)]">Active</span>
                   </div>
                   <p className="mt-2 font-display text-sm font-semibold text-[var(--text)]">
                     {ARCHITECTURE_LAYERS[activeLayer].title}
