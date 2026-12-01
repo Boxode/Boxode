@@ -23,7 +23,7 @@ const CONTRIBUTION_PATHS = [
     code: "02 // ARCHITECTURE",
     title: "Propose RFCs & Ideas",
     description:
-      "Help design upcoming primitives, 24×24 geometric glyphs, or local-first developer utilities.",
+      "Help shape upcoming primitives, 24×24 geometric glyphs, or specs for @boxode/cli via GitHub.",
     tag: "Open Governance",
     href: "https://github.com/FabianHermar",
     external: true,
@@ -31,11 +31,11 @@ const CONTRIBUTION_PATHS = [
     icon: FileCode2,
   },
   {
-    code: "03 // SUSTAINABILITY",
-    title: "Sponsor Independent OSS",
+    code: "03 // PARTNERSHIPS",
+    title: "Sponsorship & Backing",
     description:
-      "Back privacy-first, zero-lock-in open-source software directly—keeping every core tool free forever.",
-    tag: "100% Independent",
+      "GitHub Sponsors is currently planned in Orbit 04. Reach out directly if you'd like to back development or discuss tooling partnerships.",
+    tag: "Sponsors · Opening Soon",
     href: "/contact",
     external: false,
     aura: "emerald" as const,
@@ -56,7 +56,7 @@ export function ContributionPaths() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
                     {path.code}
                   </span>
                   <ArrowUpRight
@@ -64,14 +64,14 @@ export function ContributionPaths() {
                     className="shrink-0 text-[var(--muted)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cyan-bright)]"
                   />
                 </div>
-                <h3 className="mt-1 font-display text-base font-semibold text-[var(--text)]">
+                <h3 className="mt-1 font-display text-base font-bold text-[var(--text)]">
                   {path.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted-strong)]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-strong)]">
                   {path.description}
                 </p>
                 <div className="mt-3">
-                  <span className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[#040812] px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-[var(--cyan-bright)]">
+                  <span className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[#040812] px-2.5 py-0.5 font-mono text-xs text-[var(--cyan-bright)]">
                     {path.tag}
                   </span>
                 </div>
@@ -83,10 +83,10 @@ export function ContributionPaths() {
         return (
           <motion.div
             key={path.code}
-            initial={{ opacity: 0, x: 16 }}
+            initial={{ opacity: 0, x: 14 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_ORBITAL }}
+            transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE_ORBITAL }}
           >
             {path.external ? (
               <a href={path.href} target="_blank" rel="noopener noreferrer" className="block">

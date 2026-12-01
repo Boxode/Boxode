@@ -34,7 +34,7 @@ export function QuickstartDock() {
   return (
     <div className="mt-8 overflow-hidden rounded-[14px] border border-[rgba(125,211,252,0.18)] bg-[#040813]/90 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[#060C1B] px-3.5 py-2">
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {DOCK_COMMANDS.map((item) => {
             const active = item.id === activeCmd.id;
             return (

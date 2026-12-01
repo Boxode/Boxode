@@ -25,80 +25,70 @@ export function RoadmapSection() {
   return (
     <section
       id="roadmap"
-      className="relative z-[var(--z-content)] border-t border-[var(--border-subtle)] bg-[#050811]/65 py-24 sm:py-32"
+      className="relative z-[var(--z-content)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Mission Log // 04"
-          title="Charting the"
-          titleAccent="orbital roadmap."
-          description="Transparent milestones across our open-source constellation—from architectural UI foundations to native local-first tools and our upcoming unified CLI."
-          align="center"
+          eyebrow="03 // Mission Log"
+          title="Public"
+          titleAccent="roadmap."
+          description="What is shipped today, what is actively being built, and upcoming milestones including @boxode/cli and GitHub Sponsors."
         />
 
-        <div className="relative mt-16">
-          {/* Central Aerospace Trajectory Spine on md+ */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 left-1/2 top-4 hidden w-px -translate-x-1/2 bg-gradient-to-b from-[#10B981]/60 via-[#38BDF8]/50 to-white/10 md:block"
-          />
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
-            {ROADMAP_ORBITS.map((item, idx) => {
-              const isInProgress = item.status === "In Progress";
-              return (
-                <motion.div
-                  key={item.orbit}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.65, delay: idx * 0.09, ease: EASE_ORBITAL }}
-                  className={idx % 2 === 1 ? "md:mt-10" : ""}
-                >
-                  <LiquidGlassCard aura={ORBIT_AURA[item.status]} className="h-full">
-                    <div className="flex h-full flex-col justify-between p-6 sm:p-7">
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-                            {item.orbit} · {item.period}
-                          </span>
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] ${STATUS_STYLE[item.status]}`}
-                          >
-                            {isInProgress && (
-                              <span className="relative flex h-2 w-2 items-center justify-center">
-                                <span className="animate-radar-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8]" />
-                                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-                              </span>
-                            )}
-                            {item.status}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-4 text-xl font-medium tracking-[-0.02em] text-[var(--text)]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-                          {item.description}
-                        </p>
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ROADMAP_ORBITS.map((item, idx) => {
+            const isInProgress = item.status === "In Progress";
+            return (
+              <motion.div
+                key={item.orbit}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE_ORBITAL }}
+              >
+                <LiquidGlassCard aura={ORBIT_AURA[item.status]} className="h-full">
+                  <div className="flex h-full flex-col justify-between p-5 sm:p-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
+                          {item.orbit}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs ${STATUS_STYLE[item.status]}`}
+                        >
+                          {isInProgress && (
+                            <span className="relative flex h-2 w-2 items-center justify-center">
+                              <span className="animate-radar-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8]" />
+                              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                            </span>
+                          )}
+                          {item.status}
+                        </span>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-4">
-                        {item.deliverables.map((del) => (
-                          <span
-                            key={del}
-                            className="rounded-md border border-[var(--border-subtle)] bg-[#04070F] px-2.5 py-1 font-mono text-[0.66rem] text-[var(--muted-strong)]"
-                          >
-                            {del}
-                          </span>
-                        ))}
-                      </div>
+                      <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-[var(--text)]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                        {item.description}
+                      </p>
                     </div>
-                  </LiquidGlassCard>
-                </motion.div>
-              );
-            })}
-          </div>
+
+                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-4">
+                      {item.deliverables.map((del) => (
+                        <span
+                          key={del}
+                          className="rounded-md border border-[var(--border-subtle)] bg-[#04070F] px-2 py-1 font-mono text-xs text-[var(--muted-strong)]"
+                        >
+                          {del}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </LiquidGlassCard>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

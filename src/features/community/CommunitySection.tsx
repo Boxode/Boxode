@@ -11,7 +11,7 @@ const EASE_ORBITAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function CommunitySection() {
   return (
-    <section id="community" className="relative z-[var(--z-content)] py-24 sm:py-32">
+    <section id="contribute" className="relative z-[var(--z-content)] py-20 sm:py-28">
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -45,9 +45,9 @@ export function CommunitySection() {
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-cyan)] bg-[rgba(56,189,248,0.12)] px-3.5 py-1 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-cyan)] bg-[rgba(56,189,248,0.12)] px-3.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
                     <GitPullRequest size={12} />
-                    <span>SECTOR 05 // OPEN-SOURCE DOCK</span>
+                    <span>04 // Orbital Dock</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--emerald-bright)]">
                     <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
