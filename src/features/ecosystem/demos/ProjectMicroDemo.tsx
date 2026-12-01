@@ -1,179 +1,275 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Cpu, Layers, Lock } from "lucide-react";
-import { useQualityTier } from "@/providers/QualityTierProvider";
+import { useState } from "react";
+import { Check, Code2, Copy, Eye, SlidersHorizontal } from "lucide-react";
+import { useClipboard } from "@/lib/use-clipboard";
 
-function DuneUiDemo({ animate }: { animate: boolean }) {
+const DUNEUI_SNIPPET = `<button class="inline-flex items-center gap-2 rounded-full bg-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-300">
+  Deploy Primitive →
+</button>`;
+
+function DuneUiDemo() {
+  const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [clicks, setClicks] = useState(0);
+  const { copiedKey, copy } = useClipboard();
+
   return (
-    <div className="relative flex h-32 w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(56,189,248,0.22)] bg-[#040813] p-3.5">
-      <div aria-hidden="true" className="orbital-grid pointer-events-none absolute inset-0 opacity-50" />
-      <div className="relative z-10 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[#7DD3FC]">
-        <span className="inline-flex items-center gap-1.5">
-          <Layers size={11} />
-          TAILWIND V4 PRIMITIVES
-        </span>
-        <span className="rounded bg-[#38BDF8]/15 px-1.5 py-0.5 text-[#BAE6FD]">0 KB JS</span>
+    <div className="overflow-hidden rounded-[12px] border border-[rgba(56,189,248,0.24)] bg-[#040813]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-[#070E1E] px-3 py-1.5 font-mono text-xs">
+        <span className="text-sky-300">duneui.dev/button</span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setTab("preview")}
+            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.68rem] ${
+              tab === "preview" ? "bg-sky-400/20 text-sky-200" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Eye size={11} /> Preview
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("code")}
+            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.68rem] ${
+              tab === "code" ? "bg-sky-400/20 text-sky-200" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Code2 size={11} /> Code
+          </button>
+        </div>
       </div>
 
-      <div className="relative z-10 grid grid-cols-3 gap-2">
-        {["Navbar", "Bento", "Command"].map((label, idx) => (
-          <motion.div
-            key={label}
-            animate={
-              animate
-                ? {
-                    borderColor: [
-                      "rgba(56,189,248,0.18)",
-                      "rgba(125,211,252,0.55)",
-                      "rgba(56,189,248,0.18)",
-                    ],
-                    y: [0, -2, 0],
-                  }
-                : undefined
-            }
-            transition={{ duration: 3.2, delay: idx * 0.55, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-md border border-[rgba(56,189,248,0.24)] bg-[#081224]/90 p-2"
-          >
-            <div className="h-1.5 w-8 rounded-full bg-[#38BDF8]/65" />
-            <div className="mt-1.5 h-1 w-full rounded-full bg-white/15" />
-            <div className="mt-1.5 font-mono text-[0.55rem] text-[var(--muted-strong)]">{label}</div>
-          </motion.div>
-        ))}
+      <div className="flex h-32 items-center justify-center p-4">
+        {tab === "preview" ? (
+          <div className="flex flex-col items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setClicks((c) => c + 1)}
+              className="inline-flex items-center gap-2 rounded-full bg-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-300"
+            >
+              <span>Deploy Primitive</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <span className="font-mono text-xs text-slate-400">
+              {clicks === 0 ? "Interactive Tailwind v4 primitive · 0 KB JS" : `Triggered ${clicks}× · Pure HTML + CSS`}
+            </span>
+          </div>
+        ) : (
+          <div className="relative h-full w-full">
+            <pre className="h-full overflow-x-auto rounded bg-[#02050C] p-2.5 font-mono text-[0.68rem] leading-relaxed text-sky-200">
+              <code>{DUNEUI_SNIPPET}</code>
+            </pre>
+            <button
+              type="button"
+              onClick={() => copy(DUNEUI_SNIPPET, "duneui-code")}
+              aria-label="Copy DuneUI HTML snippet"
+              className="absolute right-2 top-2 inline-flex items-center gap-1 rounded border border-white/15 bg-[#081224] px-2 py-0.5 font-mono text-[0.65rem] text-slate-200 hover:border-sky-400"
+            >
+              {copiedKey === "duneui-code" ? <Check size={11} className="text-emerald-300" /> : <Copy size={11} />}
+              <span>{copiedKey === "duneui-code" ? "Copied" : "Copy"}</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-const GLYPHS = [
-  "M12 3v18M3 12h18",
-  "M12 4l8 8-8 8-8-8z",
-  "M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0",
-  "M4 7h16M4 12h10M4 17h13",
-  "M12 3l2.6 5.4L20 9.3l-4 3.9.9 5.5L12 16l-4.9 2.7.9-5.5-4-3.9 5.4-.9z",
-  "M6 18L18 6M9 6h9v9",
+const ICON_SET = [
+  { name: "spark", d: "M12 3l2.4 5.2L20 10.6l-4.2 3.8 1 5.6L12 17.2 7.2 20l1-5.6L4 10.6l5.6-2.4z" },
+  { name: "orbit", d: "M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M3 12h18" },
+  { name: "cube", d: "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z M12 12l8-4.5 M12 12v9 M12 12L4 7.5" },
+  { name: "terminal", d: "M4 17l6-5-6-5 M12 19h8" },
+  { name: "shield", d: "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" },
+  { name: "arrow-ur", d: "M7 17L17 7 M9 7h8v8" },
 ];
 
-function DuneIconsDemo({ animate }: { animate: boolean }) {
+function DuneIconsDemo() {
+  const [style, setStyle] = useState<"outline" | "duotone" | "two-tone">("duotone");
+  const { copiedKey, copy } = useClipboard();
+
+  function copyGlyph(name: string, d: string) {
+    const svg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="${
+      style === "outline" ? "none" : "rgba(245,158,11,0.22)"
+    }" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" /></svg>`;
+    copy(svg, name);
+  }
+
   return (
-    <div className="relative flex h-32 w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(245,158,11,0.24)] bg-[#07080F] p-3.5">
-      <div className="relative z-10 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[#FDE68A]">
-        <span>24×24 OPTICAL GRID</span>
-        <span className="rounded bg-[#F59E0B]/15 px-1.5 py-0.5 text-[#FDE68A]">1,818 SVGs</span>
+    <div className="overflow-hidden rounded-[12px] border border-[rgba(245,158,11,0.26)] bg-[#07080F]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-[#100E0A] px-3 py-1.5 font-mono text-xs">
+        <span className="text-amber-200">
+          {copiedKey ? `Copied <svg> (${copiedKey})` : "Click any glyph to copy SVG"}
+        </span>
+        <div className="flex items-center gap-1">
+          {(["outline", "duotone", "two-tone"] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setStyle(s)}
+              className={`rounded px-2 py-0.5 text-[0.65rem] capitalize ${
+                style === s ? "bg-amber-400/20 text-amber-200" : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="relative z-10 grid grid-cols-6 gap-2">
-        {GLYPHS.map((d, idx) => (
-          <motion.div
-            key={idx}
-            animate={
-              animate
-                ? {
-                    borderColor: [
-                      "rgba(245,158,11,0.14)",
-                      "rgba(253,230,138,0.65)",
-                      "rgba(245,158,11,0.14)",
-                    ],
-                    scale: [1, 1.07, 1],
-                  }
-                : undefined
-            }
-            transition={{ duration: 2.8, delay: idx * 0.35, repeat: Infinity, ease: "easeInOut" }}
-            className="flex aspect-square items-center justify-center rounded-md border border-[rgba(245,158,11,0.24)] bg-[#110F0A]/90"
+      <div className="grid h-32 grid-cols-6 items-center gap-2 p-3.5">
+        {ICON_SET.map((glyph) => (
+          <button
+            key={glyph.name}
+            type="button"
+            onClick={() => copyGlyph(glyph.name, glyph.d)}
+            aria-label={`Copy ${glyph.name} ${style} SVG icon`}
+            className="group flex aspect-square flex-col items-center justify-center rounded-lg border border-amber-400/20 bg-[#120F0A] transition-colors hover:border-amber-300 hover:bg-amber-400/10"
           >
             <svg
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="#FDE68A"
+              fill={style === "outline" ? "none" : style === "duotone" ? "rgba(245,158,11,0.22)" : "rgba(56,189,248,0.22)"}
+              stroke={style === "two-tone" ? "#7DD3FC" : "#FDE68A"}
               strokeWidth="1.75"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-4 w-4"
+              className="h-5 w-5"
             >
-              <path d={d} />
+              <path d={glyph.d} />
             </svg>
-          </motion.div>
+          </button>
         ))}
       </div>
     </div>
   );
 }
 
-function ClearCutDemo({ animate }: { animate: boolean }) {
+function ClearCutDemo() {
+  const [split, setSplit] = useState(52);
+
   return (
-    <div className="relative flex h-32 w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(16,185,129,0.25)] bg-[#040B0B] p-3.5">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(45deg, #10b981 25%, transparent 25%), linear-gradient(-45deg, #10b981 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #10b981 75%), linear-gradient(-45deg, transparent 75%, #10b981 75%)",
-          backgroundSize: "14px 14px",
-          backgroundPosition: "0 0, 0 7px, 7px -7px, -7px 0px",
-        }}
-      />
-      {animate && (
-        <div className="pointer-events-none absolute inset-y-0 left-0 right-1 z-10 overflow-hidden">
-          <div className="animate-scanner-sweep h-full w-full">
-            <div className="h-full w-[2px] bg-[#34D399] shadow-[0_0_16px_4px_rgba(16,185,129,0.85)]" />
-          </div>
+    <div className="overflow-hidden rounded-[12px] border border-[rgba(16,185,129,0.28)] bg-[#040B0B]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-[#051211] px-3 py-1.5 font-mono text-xs">
+        <span className="inline-flex items-center gap-1.5 text-emerald-300">
+          <SlidersHorizontal size={11} />
+          WASM Alpha Mask · Drag slider
+        </span>
+        <span className="text-slate-400">ccut.app</span>
+      </div>
+
+      <div className="relative h-32 w-full select-none overflow-hidden">
+        {/* Right side: Transparent alpha checkerboard (background removed) */}
+        <div
+          className="absolute inset-0 flex items-center justify-center"
+          style={{
+            backgroundImage:
+              "linear-gradient(45deg, #132a27 25%, #071110 25%), linear-gradient(-45deg, #132a27 25%, #071110 25%), linear-gradient(45deg, #071110 75%, #132a27 75%), linear-gradient(-45deg, #071110 75%, #132a27 75%)",
+            backgroundSize: "16px 16px",
+            backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
+          }}
+        >
+          <div className="h-16 w-16 rounded-2xl border border-emerald-300/60 bg-gradient-to-br from-emerald-300 via-cyan-400 to-sky-700 shadow-[0_0_24px_rgba(16,185,129,0.45)]" />
         </div>
-      )}
-      <div className="relative z-20 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[#6EE7B7]">
-        <span className="inline-flex items-center gap-1.5">
-          <Lock size={11} />
-          WASM + BYOK AI STUDIO
+
+        {/* Left side: Original cluttered backdrop clipped by slider */}
+        <div
+          className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_30%_30%,#1e3a5f_0%,#0f172a_65%,#020617_100%)]"
+          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+        >
+          <div className="h-16 w-16 rounded-2xl border border-white/25 bg-gradient-to-br from-emerald-300 via-cyan-400 to-sky-700" />
+        </div>
+
+        {/* Divider line */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.9)]"
+          style={{ left: `${split}%` }}
+        />
+
+        {/* Labels */}
+        <span className="pointer-events-none absolute left-2.5 top-2 rounded bg-black/65 px-2 py-0.5 font-mono text-[0.65rem] text-slate-200">
+          Original
         </span>
-        <span className="rounded bg-[#10B981]/15 px-1.5 py-0.5 text-[#A7F3D0]">0 KB CLOUD</span>
-      </div>
-      <div className="relative z-20 flex items-center justify-between rounded-md border border-[#10B981]/25 bg-[#030A0A]/85 px-3 py-2 font-mono text-[0.62rem]">
-        <span className="text-[var(--muted-strong)]">subject_mask.onnx</span>
-        <span className="text-[#6EE7B7]">LOCAL · 60 FPS</span>
+        <span className="pointer-events-none absolute right-2.5 top-2 rounded bg-black/65 px-2 py-0.5 font-mono text-[0.65rem] text-emerald-300">
+          Cutout (Alpha)
+        </span>
+
+        {/* Accessible native range slider overlay */}
+        <input
+          type="range"
+          min={10}
+          max={90}
+          value={split}
+          onChange={(e) => setSplit(Number(e.target.value))}
+          aria-label="Compare original image against ClearCut WASM alpha cutout"
+          className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        />
       </div>
     </div>
   );
 }
 
-function LoomaDemo({ animate }: { animate: boolean }) {
+function LoomaDemo() {
+  const [mode, setMode] = useState<"docs" | "sheets" | "slides">("docs");
+
   return (
-    <div className="relative flex h-32 w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(129,140,248,0.26)] bg-[#060714] p-3.5">
-      <div className="relative z-10 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[#C4B5FD]">
-        <span className="inline-flex items-center gap-1.5">
-          <Cpu size={11} />
-          RUST + TAURI V2 CORE
-        </span>
-        <span className="rounded bg-[#818CF8]/15 px-1.5 py-0.5 text-[#DDD6FE]">OFFLINE</span>
+    <div className="overflow-hidden rounded-[12px] border border-[rgba(129,140,248,0.28)] bg-[#060714]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-[#0B0D20] px-3 py-1.5 font-mono text-xs">
+        <span className="text-indigo-200">Looma One · Offline Rust Core</span>
+        <div className="flex items-center gap-1">
+          {(["docs", "sheets", "slides"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMode(m)}
+              className={`rounded px-2 py-0.5 text-[0.65rem] capitalize ${
+                mode === m ? "bg-indigo-400/25 text-indigo-100" : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="relative z-10 flex items-center justify-between gap-2">
-        {[
-          { name: "Docs", color: "#38BDF8" },
-          { name: "Sheets", color: "#10B981" },
-          { name: "Slides", color: "#F43F5E" },
-        ].map((pane, idx) => (
-          <motion.div
-            key={pane.name}
-            animate={animate ? { opacity: [0.65, 1, 0.65] } : undefined}
-            transition={{ duration: 2.6, delay: idx * 0.45, repeat: Infinity }}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-white/10 bg-[#0B0F22]/90 py-2.5 font-mono text-[0.62rem] text-[var(--text)]"
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: pane.color, boxShadow: `0 0 8px ${pane.color}` }}
-            />
-            <span>{pane.name}</span>
-          </motion.div>
-        ))}
+
+      <div className="flex h-32 flex-col justify-center p-4 font-mono text-xs">
+        {mode === "docs" && (
+          <div className="space-y-2 rounded-lg border border-white/10 bg-[#0A0E22] p-3">
+            <div className="text-slate-100">Q4 Architecture RFC.looma</div>
+            <div className="h-1.5 w-4/5 rounded bg-sky-400/35" />
+            <div className="h-1.5 w-3/5 rounded bg-white/15" />
+            <div className="text-[0.65rem] text-emerald-300">Saved locally · 0 ms network latency</div>
+          </div>
+        )}
+        {mode === "sheets" && (
+          <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-white/10 bg-[#0A0E22] p-2.5 text-[0.68rem]">
+            <div className="rounded bg-white/5 px-2 py-1 text-slate-400">Metric</div>
+            <div className="rounded bg-white/5 px-2 py-1 text-slate-400">Local</div>
+            <div className="rounded bg-white/5 px-2 py-1 text-slate-400">Sync</div>
+            <div className="px-2 py-1 text-slate-200">Cold Start</div>
+            <div className="px-2 py-1 text-emerald-300">Native</div>
+            <div className="px-2 py-1 text-indigo-300">Optional</div>
+          </div>
+        )}
+        {mode === "slides" && (
+          <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0A0E22] p-3">
+            <div>
+              <div className="text-slate-100">Deck · 12 Slides</div>
+              <div className="mt-1 text-[0.65rem] text-slate-400">Linked to local Docs &amp; Sheets</div>
+            </div>
+            <span className="rounded border border-rose-400/30 bg-rose-400/15 px-2 py-1 text-[0.65rem] text-rose-200">
+              60 FPS Canvas
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 export function ProjectMicroDemo({ projectId }: { projectId: string }) {
-  const { tier } = useQualityTier();
-  const animate = tier !== "low";
-
-  if (projectId === "duneui") return <DuneUiDemo animate={animate} />;
-  if (projectId === "duneui-icons") return <DuneIconsDemo animate={animate} />;
-  if (projectId === "clearcut-studio") return <ClearCutDemo animate={animate} />;
-  return <LoomaDemo animate={animate} />;
+  if (projectId === "duneui") return <DuneUiDemo />;
+  if (projectId === "duneui-icons") return <DuneIconsDemo />;
+  if (projectId === "clearcut-studio") return <ClearCutDemo />;
+  return <LoomaDemo />;
 }

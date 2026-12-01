@@ -17,7 +17,6 @@ export function OrreryBackdrop({ enableMeteors }: { enableMeteors: boolean }) {
         className="orbital-grid pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_85%_80%_at_50%_50%,#000_30%,transparent_95%)]"
       />
 
-      {/* Deep-Space Starfield */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {ORRERY_STARS.map((star, i) => (
           <span
@@ -36,7 +35,6 @@ export function OrreryBackdrop({ enableMeteors }: { enableMeteors: boolean }) {
         ))}
       </div>
 
-      {/* Shooting Stars (disabled on low-tier PCs) */}
       {enableMeteors && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {ORRERY_METEORS.map((m, i) => (
@@ -62,17 +60,18 @@ export function OrreryBackdrop({ enableMeteors }: { enableMeteors: boolean }) {
         </div>
       )}
 
+      {/* Decorative telemetry markers (accessible contrast + aria-hidden) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-3 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/35"
+        className="pointer-events-none absolute left-4 top-3 font-mono text-xs uppercase tracking-[0.12em] text-slate-400/75"
       >
-        RA 04h 18m · DEC +22° 09&prime;
+        RA 04h 18m · DEC +22°
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 right-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/35"
+        className="pointer-events-none absolute bottom-3 right-4 font-mono text-xs uppercase tracking-[0.12em] text-slate-400/75"
       >
-        4 ACTIVE SATELLITES // SYNC 100%
+        4 ACTIVE SATELLITES
       </div>
     </>
   );
