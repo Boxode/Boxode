@@ -40,7 +40,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
         ["DuneUI", "MIT License", "Permitted (Unlimited)", "Retain MIT copyright notice in copies"],
         ["DuneUI Icons", "MIT License", "Permitted (Unlimited)", "Retain MIT copyright notice in repo forks"],
         ["ClearCut Studio", "MIT License", "Permitted (Unlimited)", "Retain MIT copyright notice in forks"],
-        ["Looma One", "Open Core", "See looma.one / repo LICENSE", "Per repository terms"],
+        [
+          "Looma One",
+          "Open Core (MIT Core + Commercial Modules)",
+          "MIT core unlimited; team sync & enterprise source-available",
+          "Per repository LICENSE",
+        ],
         ["boxode.org", "MIT (Code) / Reserved (Brand)", "Code reusable under MIT", "Boxode trademarks reserved"],
       ],
     },

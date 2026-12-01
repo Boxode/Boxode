@@ -25,7 +25,7 @@ export const EVOLUTION_TIMELINE = [
     period: "Local-First Software",
     title: "ClearCut Studio & Looma One",
     description:
-      "We pushed computation to the user's own hardware: launching ClearCut Studio (studio.fabianh.me) for 100% in-browser WASM editing + integrated BYOK AI, and engineering Looma One on Rust + Tauri v2.",
+      "We pushed computation to the user's own hardware: launching ClearCut Studio (ccut.app) for 100% in-browser WASM editing + integrated BYOK AI, and engineering Looma One on Rust + Tauri v2.",
   },
   {
     phase: "PHASE 04",

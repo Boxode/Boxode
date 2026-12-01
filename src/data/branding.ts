@@ -99,6 +99,6 @@ export const PRESS_BOILERPLATES = [
   {
     id: "full-bio",
     label: "FULL PRESS BOILERPLATE",
-    text: "Boxode (boxode.org) is an independent open-source software division founded by Fabian Hermar. Modeled after modern developer collectives, Boxode stewards cohesive, zero-lock-in projects including DuneUI (600+ Tailwind CSS v4 primitives), DuneUI Icons (1,818 geometric SVG glyphs), ClearCut Studio (100% local WASM + BYOK AI image editing at studio.fabianh.me), and Looma One (Rust + Tauri v2 offline productivity).",
+    text: "Boxode (boxode.org) is an independent open-source software division founded by Fabian Hermar. Modeled after modern developer collectives, Boxode stewards cohesive, zero-lock-in projects including DuneUI (600+ Tailwind CSS v4 primitives), DuneUI Icons (1,818 geometric SVG glyphs), ClearCut Studio (100% local WASM + BYOK AI image editing at ccut.app), and Looma One (Rust + Tauri v2 offline productivity).",
   },
 ];

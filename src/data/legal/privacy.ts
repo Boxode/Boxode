@@ -24,7 +24,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     number: "01",
     title: "Scope & Local-First Privacy Philosophy",
     paragraphs: [
-      "This Privacy Policy explains how Boxode Open-Source Division (\"Boxode\", \"we\", \"our\") handles information across boxode.org and the open-source applications and libraries published under our organization, including DuneUI (duneui.dev), DuneUI Icons, ClearCut Studio (studio.fabianh.me), and Looma One (looma.one).",
+      "This Privacy Policy explains how Boxode Open-Source Division (\"Boxode\", \"we\", \"our\") handles information across boxode.org and the open-source applications and libraries published under our organization, including DuneUI (duneui.dev), DuneUI Icons, ClearCut Studio (ccut.app), and Looma One (getlooma.one).",
       "We treat privacy as an architectural engineering constraint rather than a compliance checkbox. Where possible, we eliminate centralized data collection altogether by executing workloads directly on your device.",
     ],
   },
@@ -76,7 +76,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     number: "03",
     title: "Hosting Infrastructure & Ephemeral Network Logs",
     paragraphs: [
-      "When you visit boxode.org or studio.fabianh.me, our edge hosting provider automatically processes standard HTTP request metadata—such as your IP address, TLS handshake parameters, requested URL, and user-agent string—strictly to route responses, mitigate DDoS attacks, and maintain service availability.",
+      "When you visit boxode.org or ccut.app, our edge hosting provider automatically processes standard HTTP request metadata—such as your IP address, TLS handshake parameters, requested URL, and user-agent string—strictly to route responses, mitigate DDoS attacks, and maintain service availability.",
       "Boxode does not combine hosting logs with personal profiles, does not run session-replay scripts, and does not sell or monetize traffic metadata.",
     ],
   },

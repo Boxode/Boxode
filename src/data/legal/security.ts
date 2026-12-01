@@ -98,7 +98,7 @@ export const SECURITY_SECTIONS: LegalSection[] = [
       {
         lead: "Local-First Isolation",
         detail:
-          "ClearCut Studio (studio.fabianh.me) and Looma One execute locally inside WebAssembly and Rust/Tauri v2 sandboxes—eliminating centralized user-file buckets and cloud credential databases.",
+          "ClearCut Studio (ccut.app) and Looma One execute locally inside WebAssembly and Rust/Tauri v2 sandboxes—eliminating centralized user-file buckets and cloud credential databases.",
       },
     ],
   },
