@@ -13,11 +13,11 @@ export function createStarfield(count: number, pixelRatio: number) {
   const colors = new Float32Array(count * 3);
 
   const palette = [
-    new THREE.Color("#EDF1F7"),
-    new THREE.Color("#FFF3DB"),
-    new THREE.Color("#38BDF8"),
-    new THREE.Color("#7DD3FC"),
-    new THREE.Color("#818CF8"),
+    new THREE.Color("#efeae0"),
+    new THREE.Color("#fff1d6"),
+    new THREE.Color("#ff5a1f"),
+    new THREE.Color("#ff8a5b"),
+    new THREE.Color("#c86bff"),
   ];
 
   for (let i = 0; i < count; i++) {

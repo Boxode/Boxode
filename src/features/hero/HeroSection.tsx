@@ -17,23 +17,22 @@ export function HeroSection() {
   return (
     <section
       id="overview"
-      className="relative overflow-clip bg-[linear-gradient(180deg,#03050a_0%,#050b18_42%,#0b1e36_78%,#13395d_100%)] pt-28 pb-36 sm:pt-32 sm:pb-44 lg:pt-36 lg:pb-48"
+      className="relative flex min-h-[100svh] flex-col overflow-clip bg-[var(--bg)] pt-[calc(var(--nav-height)+28px)] pb-0"
     >
+      <div aria-hidden="true" className="nebula-mesh pointer-events-none absolute inset-0" />
       <OrbitalUniverseCanvas activeAura={activeProject.aura} />
       <CosmicMeteors />
 
       <div
         aria-hidden="true"
-        className="orbital-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_30%,#000_25%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,rgba(28,77,112,0.08)_46%,transparent_72%)] blur-3xl"
+        className="orbital-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_40%,#000_10%,transparent_100%)]"
       />
 
-      <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
-        <HeroTelemetryRail />
-        <HeroHeadline />
+      <div className="relative z-20 mx-auto flex w-full max-w-[var(--container-max)] flex-1 flex-col justify-between gap-12 px-4 pt-6 pb-10 sm:px-6 lg:pt-10">
+        <div className="flex flex-col gap-10">
+          <HeroTelemetryRail />
+          <HeroHeadline />
+        </div>
         <HeroQuickLaunch activeId={activeProject.id} onHighlight={setSelectedId} />
       </div>
 

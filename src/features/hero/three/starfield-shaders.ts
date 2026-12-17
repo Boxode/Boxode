@@ -1,10 +1,10 @@
 import type { ProjectAura } from "@/data/ecosystem";
 
 export const AURA_HEX: Record<ProjectAura, string> = {
-  cyan: "#38BDF8",
-  amber: "#F59E0B",
-  emerald: "#10B981",
-  violet: "#818CF8",
+  flare: "#FF5A1F",
+  solar: "#FFC93C",
+  ion: "#B8F23B",
+  nebula: "#C86BFF",
 };
 
 export const STAR_VERTEX_SHADER = /* glsl */ `
