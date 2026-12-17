@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Compass, Cpu, Layers, ShieldCheck } from "lucide-react";
 import { PageShell } from "@/components/ui/PageShell";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { InstrumentPanel } from "@/components/ui/InstrumentPanel";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { BOXODE_PROJECTS } from "@/data/ecosystem";
 import {
@@ -23,21 +23,21 @@ const PILLARS = [
     code: "01 // STRUCTURE",
     title: "80/20 Branded-House Discipline",
     body: "80% shared engineering rigor—strict TypeScript, accessible semantics, security audits, and adaptive performance—paired with 20% distinctive identity tailored to each tool's craft.",
-    aura: "cyan" as const,
+    aura: "flare" as const,
   },
   {
     icon: ShieldCheck,
     code: "02 // SOVEREIGNTY",
     title: "User-Owned Compute & Data",
     body: "Modern browsers and personal hardware are extraordinarily capable. We push AI inference, image editing, and document engines to your own machine instead of renting it back from the cloud.",
-    aura: "emerald" as const,
+    aura: "ion" as const,
   },
   {
     icon: Cpu,
     code: "03 // LONGEVITY",
     title: "Standards Over Hype",
     body: "We build directly on durable web and native primitives—HTML, CSS custom properties, SVG, WebAssembly, and Rust—so every tool remains fast and maintainable years from now.",
-    aura: "violet" as const,
+    aura: "nebula" as const,
   },
 ];
 
@@ -51,16 +51,16 @@ export default function AboutPage() {
     >
       <div className="space-y-16">
         {/* Status Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#060B16]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#0b0a0e]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-[var(--emerald-bright)]">
-              <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+            <span className="inline-flex items-center gap-1.5 text-[var(--ion-bright)]">
+              <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--ion)]" />
               INDEPENDENT COLLECTIVE
             </span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 sm:inline-block" />
             <span>4 CORE PROJECTS · MIT &amp; OPEN CORE</span>
           </div>
-          <span className="text-[var(--cyan-bright)]">BOXODE.ORG // REV 3.0</span>
+          <span className="text-[var(--flare-bright)]">BOXODE.ORG // REV 3.0</span>
         </div>
 
         {/* Executive Metrics */}
@@ -68,7 +68,7 @@ export default function AboutPage() {
           {ABOUT_HIGHLIGHTS.map((item) => (
             <div
               key={item.label}
-              className="rounded-[14px] border border-[var(--border-subtle)] bg-[#060C18]/85 p-5"
+              className="rounded-[14px] border border-[var(--border-subtle)] bg-[#100e0f]/85 p-5"
             >
               <div className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
                 {item.label}
@@ -86,7 +86,7 @@ export default function AboutPage() {
         {/* Core Pillars */}
         <section>
           <div className="mb-6">
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
               01 // PHILOSOPHY
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -98,11 +98,11 @@ export default function AboutPage() {
             {PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <LiquidGlassCard key={pillar.code} aura={pillar.aura}>
+                <InstrumentPanel key={pillar.code} aura={pillar.aura}>
                   <div className="flex h-full flex-col justify-between p-6 sm:p-7">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--surface)] text-[var(--cyan-bright)]">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--surface)] text-[var(--flare-bright)]">
                           <Icon size={18} />
                         </span>
                         <span className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
@@ -117,7 +117,7 @@ export default function AboutPage() {
                       </p>
                     </div>
                   </div>
-                </LiquidGlassCard>
+                </InstrumentPanel>
               );
             })}
           </div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
         {/* Evolution Timeline */}
         <section>
           <div className="mb-6">
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
               02 // EVOLUTION
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -134,14 +134,14 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="divide-y divide-[var(--border-subtle)] rounded-[18px] border border-[var(--border-subtle)] bg-[#060B16]/85">
+          <div className="divide-y divide-[var(--border-subtle)] rounded-[18px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85">
             {EVOLUTION_TIMELINE.map((step) => (
               <div
                 key={step.phase}
                 className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-12 sm:p-7"
               >
                 <div className="sm:col-span-3">
-                  <div className="font-mono text-xs font-semibold text-[var(--cyan-bright)]">
+                  <div className="font-mono text-xs font-semibold text-[var(--flare-bright)]">
                     {step.phase}
                   </div>
                   <div className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[var(--muted)]">
@@ -164,7 +164,7 @@ export default function AboutPage() {
         {/* Shared Engineering Guarantees Table */}
         <section>
           <div className="mb-6">
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
               03 // SHARED GUARANTEES
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -172,10 +172,10 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-[16px] border border-[var(--border-medium)] bg-[#040812]">
+          <div className="overflow-x-auto rounded-[16px] border border-[var(--border-medium)] bg-[#09080b]">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--border-subtle)] bg-[#070E1E] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
+                <tr className="border-b border-[var(--border-subtle)] bg-[#100e13] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--flare-bright)]">
                   <th className="px-5 py-3.5 font-medium">Standard</th>
                   <th className="px-5 py-3.5 font-medium">How We Implement It</th>
                   <th className="px-5 py-3.5 font-medium">Why It Matters for Users</th>
@@ -203,7 +203,7 @@ export default function AboutPage() {
         {/* Constellation Directory */}
         <section>
           <div className="mb-6">
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
               04 // ACTIVE DIRECTORY
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -213,11 +213,11 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {BOXODE_PROJECTS.map((proj) => (
-              <LiquidGlassCard key={proj.id} aura={proj.aura}>
+              <InstrumentPanel key={proj.id} aura={proj.aura}>
                 <div className="flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between font-mono text-[0.64rem] text-[var(--muted)]">
-                      <span className="uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
+                      <span className="uppercase tracking-[0.12em] text-[var(--flare-bright)]">
                         {proj.categoryLabel}
                       </span>
                       <span>
@@ -236,7 +236,7 @@ export default function AboutPage() {
                       href={proj.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[var(--text)] hover:text-[var(--cyan-bright)]"
+                      className="inline-flex items-center gap-1.5 text-[var(--text)] hover:text-[var(--flare-bright)]"
                     >
                       <GitHubIcon size={13} />
                       <span>Repository</span>
@@ -246,7 +246,7 @@ export default function AboutPage() {
                         href={proj.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--cyan-bright)] hover:underline"
+                        className="inline-flex items-center gap-1 text-[var(--flare-bright)] hover:underline"
                       >
                         <span>{proj.websiteUrl.replace("https://", "")}</span>
                         <ArrowUpRight size={12} />
@@ -254,16 +254,16 @@ export default function AboutPage() {
                     )}
                   </div>
                 </div>
-              </LiquidGlassCard>
+              </InstrumentPanel>
             ))}
           </div>
         </section>
 
         {/* Founder & Stewardship Card */}
-        <LiquidGlassCard aura="cyan">
+        <InstrumentPanel aura="flare">
           <div className="grid grid-cols-1 gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--flare-bright)]">
                 <Compass size={13} />
                 <span>FOUNDER &amp; STEWARDSHIP</span>
               </div>
@@ -279,7 +279,7 @@ export default function AboutPage() {
                   href="https://github.com/FabianHermar"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--text)] px-5 text-xs font-medium text-[#04060C] transition-colors hover:bg-white"
+                  className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text)] px-5 text-xs font-medium text-[#060608] transition-colors hover:bg-white"
                 >
                   <GitHubIcon size={14} />
                   <span>@FabianHermar</span>
@@ -287,20 +287,20 @@ export default function AboutPage() {
                 </a>
                 <Link
                   href="/branding"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-cyan)]"
+                  className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-flare)]"
                 >
                   <span>Branding &amp; Press Kit</span>
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-cyan)]"
+                  className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-flare)]"
                 >
                   <span>Contribute</span>
                 </Link>
               </div>
             </div>
 
-            <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[#040813]/85 p-5 font-mono text-xs lg:col-span-4">
+            <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[#09080b]/85 p-5 font-mono text-xs lg:col-span-4">
               <div className="text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
                 ORGANIZATION METADATA
               </div>
@@ -311,7 +311,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex justify-between border-b border-[var(--border-subtle)] pb-2.5">
                   <dt className="text-[var(--muted)]">GitHub</dt>
-                  <dd className="text-[var(--cyan-bright)]">github.com/Boxode</dd>
+                  <dd className="text-[var(--flare-bright)]">github.com/Boxode</dd>
                 </div>
                 <div className="flex justify-between border-b border-[var(--border-subtle)] pb-2.5">
                   <dt className="text-[var(--muted)]">X / Twitter</dt>
@@ -319,12 +319,12 @@ export default function AboutPage() {
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-[var(--muted)]">Governance</dt>
-                  <dd className="text-[var(--emerald-bright)]">Open &amp; Independent</dd>
+                  <dd className="text-[var(--ion-bright)]">Open &amp; Independent</dd>
                 </div>
               </dl>
             </div>
           </div>
-        </LiquidGlassCard>
+        </InstrumentPanel>
       </div>
     </PageShell>
   );

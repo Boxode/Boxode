@@ -25,44 +25,41 @@ export function PageShell({
   children,
 }: PageShellProps) {
   return (
-    <div className="relative overflow-clip pt-32 pb-24 sm:pt-36 sm:pb-32">
-      {/* Subtle atmospheric zenith glow */}
+    <div className="relative overflow-clip pt-28 pb-24 sm:pt-32 sm:pb-32">
+      <div aria-hidden="true" className="nebula-mesh pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-70" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.14)_0%,rgba(129,140,248,0.06)_48%,transparent_72%)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="orbital-grid pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_25%,transparent_100%)]"
+        className="orbital-grid pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-35 [mask-image:radial-gradient(ellipse_75%_70%_at_30%_10%,#000_20%,transparent_100%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] transition-colors hover:text-[var(--cyan-bright)]"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] transition-colors hover:text-[var(--flare-bright)]"
         >
           <ArrowLeft size={13} />
           <span>{backLabel}</span>
         </Link>
 
-        <header className="mt-8 max-w-3xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-cyan)] bg-[rgba(56,189,248,0.1)] px-3.5 py-1 font-mono text-[0.66rem] uppercase tracking-[0.15em] text-[var(--cyan-bright)]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--cyan)]" />
-            <span>{eyebrow}</span>
+        <header className="mt-10">
+          <div aria-hidden="true" className="ruler-top h-2 w-full" />
+          <div className="grid grid-cols-1 gap-x-8 gap-y-8 pt-6 lg:grid-cols-12">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-[var(--flare-bright)] lg:col-span-2">
+              {eyebrow}
+            </p>
+            <h1 className="text-balance text-[2.9rem] leading-[0.88] text-[var(--text)] sm:text-7xl lg:col-span-7 lg:text-[6rem]">
+              {title}
+              {titleAccent && (
+                <>
+                  {" "}
+                  <span className="text-[var(--flare)]">{titleAccent}</span>
+                </>
+              )}
+            </h1>
+            <p className="max-w-md self-end text-pretty text-base leading-relaxed text-[var(--muted-strong)] lg:col-span-3">
+              {description}
+            </p>
           </div>
-
-          <h1 className="mt-5 font-display text-balance text-4xl font-bold tracking-[-0.035em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
-            {title}{" "}
-            {titleAccent && (
-              <span className="font-serif text-[1.08em] font-normal italic bg-gradient-to-r from-[#FFFFFF] via-[#BAE6FD] to-[#38BDF8] bg-clip-text text-transparent">
-                {titleAccent}
-              </span>
-            )}
-          </h1>
-
-          <p className="mt-5 text-pretty text-base leading-relaxed text-[var(--muted-strong)] sm:text-lg">
-            {description}
-          </p>
         </header>
 
         <div className="mt-14">{children}</div>

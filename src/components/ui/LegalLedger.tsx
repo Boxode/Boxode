@@ -56,10 +56,10 @@ export function LegalLedger({
   return (
     <div className="space-y-10">
       {/* Document Telemetry Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#060B16]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#0b0a0e]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-[var(--emerald-bright)]">
-            <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+          <span className="inline-flex items-center gap-1.5 text-[var(--ion-bright)]">
+            <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--ion)]" />
             ACTIVE POLICY
           </span>
           <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 sm:inline-block" />
@@ -69,7 +69,7 @@ export function LegalLedger({
           <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 text-[var(--muted)]">
             REV {version}
           </span>
-          <span className="text-[var(--cyan-bright)]">UPDATED {lastUpdated}</span>
+          <span className="text-[var(--flare-bright)]">UPDATED {lastUpdated}</span>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export function LegalLedger({
         {highlights.map((h) => (
           <div
             key={h.label}
-            className="rounded-[14px] border border-[var(--border-subtle)] bg-[#060C18]/85 p-5"
+            className="rounded-[14px] border border-[var(--border-subtle)] bg-[#100e0f]/85 p-5"
           >
             <div className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
               {h.label}
@@ -104,10 +104,10 @@ export function LegalLedger({
                 className="scroll-mt-28 py-9 first:pt-8"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-sm font-semibold text-[var(--cyan-bright)]">
+                  <span className="font-mono text-sm font-semibold text-[var(--flare-bright)]">
                     {section.number}
                   </span>
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--text)]">
+                  <h2 className="font-display text-2xl font-bold tracking-[0.01em] text-[var(--text)]">
                     {section.title}
                   </h2>
                 </div>
@@ -127,7 +127,7 @@ export function LegalLedger({
                       {section.bullets.map((b) => (
                         <li
                           key={b.lead}
-                          className="rounded-[11px] border border-[var(--border-subtle)] bg-[#050A14]/85 p-4 text-sm leading-relaxed"
+                          className="rounded-[11px] border border-[var(--border-subtle)] bg-[#0e0c0d]/85 p-4 text-sm leading-relaxed"
                         >
                           <strong className="font-display text-[var(--text)]">
                             {b.lead}:{" "}
@@ -139,10 +139,10 @@ export function LegalLedger({
                   )}
 
                   {section.table && (
-                    <div className="overflow-x-auto rounded-[12px] border border-[var(--border-medium)] bg-[#040812]">
+                    <div className="overflow-x-auto rounded-[12px] border border-[var(--border-medium)] bg-[#09080b]">
                       <table className="w-full border-collapse text-left text-xs">
                         <thead>
-                          <tr className="border-b border-[var(--border-subtle)] bg-[#070E1E] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
+                          <tr className="border-b border-[var(--border-subtle)] bg-[#100e13] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--flare-bright)]">
                             {section.table.headers.map((head) => (
                               <th key={head} className="px-4 py-3 font-medium">
                                 {head}
@@ -173,8 +173,8 @@ export function LegalLedger({
                   )}
 
                   {section.callout && (
-                    <div className="rounded-[12px] border border-[rgba(56,189,248,0.28)] bg-[rgba(56,189,248,0.06)] p-4">
-                      <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+                    <div className="rounded-[12px] border border-[rgba(255,90,31,0.28)] bg-[rgba(255,90,31,0.06)] p-4">
+                      <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--flare-bright)]">
                         <ShieldCheck size={14} />
                         <span>{section.callout.title}</span>
                       </div>
@@ -192,9 +192,9 @@ export function LegalLedger({
         {/* Sticky Sidebar: Document Index & Cross-Links */}
         <aside className="hidden lg:col-span-4 lg:block">
           <div className="sticky top-28 space-y-6">
-            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#060B16]/85 p-5 backdrop-blur-md">
+            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85 p-5 backdrop-blur-md">
               <div className="flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
-                <FileCheck2 size={13} className="text-[var(--cyan)]" />
+                <FileCheck2 size={13} className="text-[var(--flare)]" />
                 <span>DOCUMENT INDEX</span>
               </div>
               <nav aria-label="Document clauses" className="mt-4 flex flex-col gap-2.5">
@@ -202,7 +202,7 @@ export function LegalLedger({
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="flex items-start gap-2.5 text-xs leading-snug text-[var(--muted-strong)] transition-colors hover:text-[var(--cyan-bright)]"
+                    className="flex items-start gap-2.5 text-xs leading-snug text-[var(--muted-strong)] transition-colors hover:text-[var(--flare-bright)]"
                   >
                     <span className="font-mono text-[0.64rem] text-[var(--muted)]">
                       {section.number}
@@ -213,7 +213,7 @@ export function LegalLedger({
               </nav>
             </div>
 
-            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#060B16]/85 p-5">
+            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85 p-5">
               <div className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
                 TRUST &amp; GOVERNANCE
               </div>
@@ -226,7 +226,7 @@ export function LegalLedger({
                       href={doc.href}
                       className={`inline-flex items-center justify-between rounded-lg border px-3.5 py-2 transition-colors ${
                         isCurrent
-                          ? "border-[var(--border-cyan)] bg-[rgba(56,189,248,0.12)] text-[var(--cyan-bright)]"
+                          ? "border-[var(--border-flare)] bg-[rgba(255,90,31,0.12)] text-[var(--flare-bright)]"
                           : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--muted-strong)] hover:border-[var(--border-medium)] hover:text-[var(--text)]"
                       }`}
                     >

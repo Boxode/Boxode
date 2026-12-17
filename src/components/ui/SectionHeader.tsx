@@ -9,41 +9,49 @@ interface SectionHeaderProps {
   className?: string;
 }
 
+/**
+ * Chapter header: a ruled top edge, the chapter number set as signage,
+ * a condensed uppercase title and the summary pinned to the right column.
+ */
 export function SectionHeader({
   eyebrow,
   title,
   titleAccent,
   description,
-  align = "left",
   className,
 }: SectionHeaderProps) {
-  const centered = align === "center";
+  const [rawNum, ...rest] = eyebrow.split("//").map((p) => p.trim());
+  const hasNum = rest.length > 0;
+  const num = hasNum ? rawNum : "—";
+  const label = hasNum ? rest.join(" // ") : rawNum;
 
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-4",
-        centered ? "mx-auto max-w-3xl items-center text-center" : "max-w-2xl items-start text-left",
-        className
-      )}
-    >
-      <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--cyan)]" />
-        <span>{eyebrow}</span>
-      </div>
-
-      <h2 className="font-display text-balance text-3xl font-bold tracking-[-0.035em] text-[var(--text)] sm:text-4xl lg:text-[2.95rem] lg:leading-[1.08]">
-        {title}{" "}
-        {titleAccent && (
-          <span className="font-serif text-[1.08em] italic font-normal bg-gradient-to-r from-[#EDF1F7] via-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent">
-            {titleAccent}
+    <header className={cn("relative", className)}>
+      <div aria-hidden="true" className="ruler-top h-2 w-full" />
+      <div className="grid grid-cols-1 gap-x-8 gap-y-6 pt-6 lg:grid-cols-12">
+        <div className="flex items-baseline gap-4 lg:col-span-2 lg:flex-col lg:gap-1">
+          <span className="font-display text-5xl leading-none font-black tracking-tight text-[var(--flare)] lg:text-7xl">
+            {num}
           </span>
-        )}
-      </h2>
+          <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[var(--muted)]">
+            {label}
+          </span>
+        </div>
 
-      <p className="text-pretty text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-        {description}
-      </p>
-    </div>
+        <h2 className="text-balance text-[2.6rem] leading-[0.88] text-[var(--text)] sm:text-6xl lg:col-span-7 lg:text-[5.2rem]">
+          {title}
+          {titleAccent && (
+            <>
+              {" "}
+              <span className="text-[var(--flare)]">{titleAccent}</span>
+            </>
+          )}
+        </h2>
+
+        <p className="max-w-md self-end text-pretty text-[0.95rem] leading-relaxed text-[var(--muted-strong)] lg:col-span-3">
+          {description}
+        </p>
+      </div>
+    </header>
   );
 }

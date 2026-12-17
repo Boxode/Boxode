@@ -1,56 +1,57 @@
 /* ==========================================================================
-   Boxode — Cosmic Aerospace Design Tokens (Single Source of Truth)
-   Colors behave as emitted light over a deep orbital void (#04060C).
+   Boxode — "Deep Field" Design Tokens (Single Source of Truth)
+   A mission-control language: warm obsidian void, ember/flare light,
+   hairline instrument panels and monospaced telemetry.
    ========================================================================== */
 
 :root {
-  /* Deep Space Surfaces */
-  --bg: #04060c;
-  --bg-elevated: #080c17;
-  --bg-panel: rgba(9, 14, 26, 0.78);
-  --surface: rgba(237, 241, 247, 0.035);
-  --surface-hover: rgba(237, 241, 247, 0.065);
-  --surface-strong: rgba(13, 20, 36, 0.88);
+  /* Void surfaces */
+  --bg: #060608;
+  --bg-elevated: #0e0c11;
+  --bg-panel: rgba(14, 12, 17, 0.82);
+  --surface: rgba(239, 234, 224, 0.035);
+  --surface-hover: rgba(239, 234, 224, 0.07);
+  --surface-strong: rgba(17, 14, 20, 0.92);
 
-  /* Typography Ink */
-  --text: #edf1f7;
-  --muted: #8492a9;
-  --muted-strong: #b6c2d6;
+  /* Ink */
+  --text: #efeae0;
+  --muted: #8d877c;
+  --muted-strong: #cfc6b6;
 
-  /* Boxode Signature Light Spectrum */
-  --cyan: #38bdf8;
-  --cyan-bright: #67e8f9;
-  --cyan-glow: rgba(56, 189, 248, 0.28);
-  --horizon: #1c4d70;
-  --horizon-deep: #0e2740;
+  /* Light spectrum: flare (primary), ion, nebula, solar */
+  --flare: #ff5a1f;
+  --flare-bright: #ff8a5b;
+  --flare-glow: rgba(255, 90, 31, 0.3);
+  --horizon: #5a1d0c;
+  --horizon-deep: #3a1408;
 
-  --emerald: #10b981;
-  --emerald-bright: #6ee7b7;
-  --emerald-glow: rgba(16, 185, 129, 0.26);
+  --ion: #b8f23b;
+  --ion-bright: #d6ff7a;
+  --ion-glow: rgba(184, 242, 59, 0.24);
 
-  --violet: #818cf8;
-  --violet-bright: #c4b5fd;
-  --violet-glow: rgba(129, 140, 248, 0.26);
+  --nebula: #c86bff;
+  --nebula-bright: #e5b8ff;
+  --nebula-glow: rgba(200, 107, 255, 0.26);
 
-  --amber: #f59e0b;
-  --amber-bright: #fde68a;
-  --amber-glow: rgba(245, 158, 11, 0.24);
+  --solar: #ffc93c;
+  --solar-bright: #ffe9a3;
+  --solar-glow: rgba(255, 201, 60, 0.24);
 
-  --starlight: #f8fafc;
-  --starlight-warm: #fff3db;
+  --starlight: #fbf8f1;
+  --starlight-warm: #fff1d6;
 
-  /* Hairlines & Specular Refraction */
-  --border-subtle: rgba(237, 241, 247, 0.09);
-  --border-medium: rgba(237, 241, 247, 0.16);
-  --border-bright: rgba(237, 241, 247, 0.26);
-  --border-cyan: rgba(56, 189, 248, 0.34);
+  /* Hairlines */
+  --border-subtle: rgba(239, 234, 224, 0.1);
+  --border-medium: rgba(239, 234, 224, 0.18);
+  --border-bright: rgba(239, 234, 224, 0.3);
+  --border-flare: rgba(255, 90, 31, 0.45);
 
-  /* Radii & Spacing */
-  --container-max: 1240px;
-  --nav-height: 68px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  /* Geometry: squared instrument panels, not pills */
+  --container-max: 1280px;
+  --nav-height: 56px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-pill: 9999px;
 
   /* Motion */

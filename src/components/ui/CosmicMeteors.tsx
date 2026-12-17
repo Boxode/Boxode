@@ -29,14 +29,14 @@ export function CosmicMeteors() {
               left: m.left,
               width: `${m.width}px`,
               background:
-                "linear-gradient(90deg, rgba(186,230,253,0.95) 0%, rgba(56,189,248,0.55) 28%, transparent 100%)",
-              boxShadow: "0 0 10px rgba(56,189,248,0.65)",
+                "linear-gradient(90deg, rgba(255,201,176,0.95) 0%, rgba(255,90,31,0.55) 28%, transparent 100%)",
+              boxShadow: "0 0 10px rgba(255,90,31,0.65)",
               "--meteor-duration": m.duration,
               "--meteor-delay": m.delay,
             } as CSSProperties
           }
         >
-          <span className="absolute -top-[1.5px] left-0 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_2px_rgba(125,211,252,0.95)]" />
+          <span className="absolute -top-[1.5px] left-0 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_2px_rgba(255,138,91,0.95)]" />
         </span>
       ))}
     </div>

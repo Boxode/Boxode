@@ -49,11 +49,11 @@ export function OrbitalTelemetryRail() {
       aria-label="Page section navigation"
       className="pointer-events-none fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-4 2xl:flex"
     >
-      <div className="pointer-events-auto rounded-lg border border-[var(--border-subtle)] bg-[#060A14]/85 px-3 py-2 text-right font-mono backdrop-blur-md">
+      <div className="pointer-events-auto rounded-lg border border-[var(--border-subtle)] bg-[#0d0b10]/85 px-3 py-2 text-right font-mono backdrop-blur-md">
         <div className="text-xs text-[var(--muted-strong)]">
           {currentInfo.code} · {currentInfo.spaceTag}
         </div>
-        <div className="mt-0.5 text-xs font-semibold text-[var(--cyan-bright)]">
+        <div className="mt-0.5 text-xs font-semibold text-[var(--flare-bright)]">
           {currentInfo.label}
         </div>
       </div>
@@ -65,7 +65,7 @@ export function OrbitalTelemetryRail() {
         />
         <span
           aria-hidden="true"
-          className="absolute right-[5px] top-1 w-px bg-gradient-to-b from-[#38BDF8] via-[#7DD3FC] to-[#818CF8] transition-all duration-150"
+          className="absolute right-[5px] top-1 w-px bg-gradient-to-b from-[#ff5a1f] via-[#ff8a5b] to-[#c86bff] transition-all duration-150"
           style={{ height: `${Math.max(8, scrollPct * 100)}%` }}
         />
 
@@ -81,7 +81,7 @@ export function OrbitalTelemetryRail() {
               <span
                 className={`font-mono text-xs transition-all duration-200 ${
                   isActive
-                    ? "translate-x-0 text-[var(--cyan-bright)] opacity-100"
+                    ? "translate-x-0 text-[var(--flare-bright)] opacity-100"
                     : "translate-x-1 text-[var(--muted-strong)] opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                 }`}
               >
@@ -90,8 +90,8 @@ export function OrbitalTelemetryRail() {
               <span
                 className={`relative z-10 h-[11px] w-[11px] rounded-full border transition-all duration-300 ${
                   isActive
-                    ? "scale-110 border-[#7DD3FC] bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.85)]"
-                    : "border-white/30 bg-[#04060C] group-hover:border-[#38BDF8]"
+                    ? "scale-110 border-[#ff8a5b] bg-[#ff5a1f] shadow-[0_0_12px_rgba(255,90,31,0.85)]"
+                    : "border-white/30 bg-[#060608] group-hover:border-[#ff5a1f]"
                 }`}
               />
             </a>

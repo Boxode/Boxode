@@ -102,17 +102,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Boxode Command Palette"
-      className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-[#020409]/75 px-4 pt-[12vh] backdrop-blur-md"
+      className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-[#080607]/75 px-4 pt-[12vh] backdrop-blur-md"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-medium)] bg-[#070B14]/95 shadow-[0_32px_100px_-20px_rgba(0,0,0,0.95)]"
+        className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-medium)] bg-[#0f0d0e]/95 shadow-[0_32px_100px_-20px_rgba(0,0,0,0.95)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search header */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
-          <Search size={16} className="shrink-0 text-[var(--cyan)]" />
+          <Search size={16} className="shrink-0 text-[var(--flare)]" />
           <input
             ref={inputRef}
             type="text"
@@ -155,7 +155,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         <span className="text-sm font-medium text-[var(--text)]">
                           {project.name}
                         </span>
-                        <span className="font-mono text-[0.65rem] text-[var(--cyan-bright)]">
+                        <span className="font-mono text-[0.65rem] text-[var(--flare-bright)]">
                           {project.version}
                         </span>
                       </div>
@@ -168,11 +168,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         type="button"
                         onClick={() => handleCopy(project.id, project.command)}
                         title="Copy clone command"
-                        className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-1 font-mono text-[0.65rem] text-[var(--muted-strong)] transition-colors hover:border-[var(--border-cyan)] hover:text-[var(--text)]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-1 font-mono text-[0.65rem] text-[var(--muted-strong)] transition-colors hover:border-[var(--border-flare)] hover:text-[var(--text)]"
                       >
                         {copiedId === project.id ? (
                           <>
-                            <Check size={11} className="text-[var(--emerald-bright)]" />
+                            <Check size={11} className="text-[var(--ion-bright)]" />
                             <span>Copied</span>
                           </>
                         ) : (
@@ -233,7 +233,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         </div>
 
         {/* Footer hints */}
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[#050811] px-4 py-2 font-mono text-[0.65rem] text-[var(--muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[#0a090d] px-4 py-2 font-mono text-[0.65rem] text-[var(--muted)]">
           <span>BOXODE // ORBITAL INDEX</span>
           <span>ESC to close</span>
         </div>

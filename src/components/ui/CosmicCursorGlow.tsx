@@ -68,7 +68,7 @@ export function CosmicCursorGlow() {
       className="pointer-events-none fixed left-0 top-0 z-[5] h-[420px] w-[420px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform"
       style={{
         background:
-          "radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(129, 140, 248, 0.045) 36%, transparent 70%)",
+          "radial-gradient(circle, rgba(255,90,31,0.1) 0%, rgba(200,107,255,0.045) 36%, transparent 70%)",
       }}
     />
   );

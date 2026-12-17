@@ -6,24 +6,22 @@ import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { BOXODE_PROJECTS } from "@/data/ecosystem";
 import { useClipboard } from "@/lib/use-clipboard";
 import { FooterBackdrop, FooterHorizonArc } from "./FooterAtmosphere";
+import { SystemStatusBadge } from "./SystemStatusBadge";
 
 export function Footer() {
   const { copiedKey, copy } = useClipboard();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-[var(--z-content)] overflow-clip bg-[linear-gradient(180deg,#04060c_0%,#04060c_14%,#071225_44%,#0d2644_78%,#15426b_100%)]">
+    <footer className="relative z-[var(--z-content)] overflow-clip border-t border-[var(--border-subtle)] bg-[var(--bg)]">
       <FooterBackdrop />
 
-      <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 pt-16 pb-28 sm:px-6 lg:pt-20 lg:pb-36">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[rgba(125,211,252,0.18)] bg-[#060E1E]/75 px-4 py-3 backdrop-blur-xl sm:px-5">
+      <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 pt-14 pb-16 sm:px-6 lg:pt-16 lg:pb-20">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[0.66rem] uppercase tracking-[0.14em]">
-            <span className="inline-flex items-center gap-2 text-[var(--emerald-bright)]">
-              <span className="orbital-beacon h-2 w-2 rounded-full bg-[var(--emerald)]" />
-              <span>ALL SYSTEMS ORBITAL</span>
-            </span>
+            <SystemStatusBadge />
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 sm:inline-block" />
-            <span className="inline-flex items-center gap-1.5 text-[var(--cyan-bright)]">
+            <span className="inline-flex items-center gap-1.5 text-[var(--flare-bright)]">
               <Radio size={11} />
               <span>BOXODE // OPEN-SOURCE DIVISION</span>
             </span>
@@ -31,7 +29,7 @@ export function Footer() {
 
           <a
             href="#overview"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-[rgba(125,211,252,0.22)] bg-[#0A1730]/80 px-3 py-1 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--cyan-bright)]"
+            className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-medium)] px-3 py-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--flare)] hover:text-[var(--flare-bright)]"
           >
             <span>Back to Top</span>
             <ArrowUp
@@ -41,11 +39,7 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="liquid-glass relative overflow-hidden rounded-[24px] border-[rgba(125,211,252,0.2)] bg-[linear-gradient(160deg,rgba(11,22,42,0.78)_0%,rgba(6,13,27,0.86)_100%)] p-7 sm:p-10 lg:p-12">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#7DD3FC]/70 to-transparent"
-          />
+        <div className="relative">
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-5">
@@ -62,12 +56,12 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => copy("gh repo list Boxode", "footer")}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[rgba(125,211,252,0.2)] bg-[#040915]/90 px-3 font-mono text-[0.7rem] text-[var(--muted-strong)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--text)]"
+                  className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[#09080b]/90 px-3 font-mono text-[0.7rem] text-[var(--muted-strong)] transition-colors hover:border-[var(--flare)] hover:text-[var(--text)]"
                 >
-                  <span className="text-[var(--cyan)]">$</span>
+                  <span className="text-[var(--flare)]">$</span>
                   <span>gh repo list Boxode</span>
                   {copiedKey === "footer" ? (
-                    <Check size={12} className="text-[var(--emerald-bright)]" />
+                    <Check size={12} className="text-[var(--ion-bright)]" />
                   ) : (
                     <Copy size={12} className="opacity-70" />
                   )}
@@ -78,7 +72,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Boxode on GitHub"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(125,211,252,0.18)] bg-[#081327]/80 text-[var(--muted-strong)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--text)]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[#141118]/80 text-[var(--muted-strong)] transition-colors hover:border-[var(--flare)] hover:text-[var(--text)]"
                 >
                   <GitHubIcon size={16} />
                 </a>
@@ -88,7 +82,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Boxode on X"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(125,211,252,0.18)] bg-[#081327]/80 font-mono text-xs font-semibold text-[var(--muted-strong)] transition-colors hover:border-[var(--cyan)] hover:text-[var(--text)]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[#141118]/80 font-mono text-xs font-semibold text-[var(--muted-strong)] transition-colors hover:border-[var(--flare)] hover:text-[var(--text)]"
                 >
                   𝕏
                 </a>
@@ -96,7 +90,7 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-3">
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
                 Ecosystem
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -111,7 +105,7 @@ export function Footer() {
                       <span>{project.name}</span>
                       <ArrowUpRight
                         size={12}
-                        className="opacity-45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cyan-bright)] group-hover:opacity-100"
+                        className="opacity-45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--flare-bright)] group-hover:opacity-100"
                       />
                     </a>
                   </li>
@@ -120,7 +114,7 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
                 Division
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -144,7 +138,7 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
                 Trust &amp; Legal
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -173,17 +167,20 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none mt-10 flex select-none justify-center overflow-hidden px-2">
-          <span className="w-full whitespace-nowrap text-center font-display text-[clamp(1.9rem,10.8vw,9rem)] font-extrabold leading-none tracking-[0.03em] sm:tracking-[0.06em] bg-gradient-to-b from-[#BAE6FD]/22 via-[#38BDF8]/10 to-transparent bg-clip-text text-transparent">
-            BOXODE
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-16 -mb-[0.14em] flex h-[clamp(3rem,17.6vw,17.5rem)] select-none justify-center overflow-hidden"
+        >
+          <span className="whitespace-nowrap bg-gradient-to-b from-[#efeae0] via-[#ff8a5b] to-[#ff5a1f]/0 bg-clip-text font-[family-name:var(--font-wordmark)] text-[clamp(3rem,17.6vw,17.5rem)] leading-[1.05] font-black tracking-[-0.04em] text-transparent">
+            Boxode
           </span>
         </div>
       </div>
 
       <div className="relative z-20 mx-auto max-w-[var(--container-max)] px-4 pb-8 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[rgba(125,211,252,0.18)] pt-6 text-center font-mono text-xs text-[#B6C7DE] sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-center font-mono text-xs text-[var(--muted)] sm:flex-row sm:text-left">
           <p>© {year} Boxode Open-Source Division · boxode.org</p>
-          <p className="text-[var(--cyan-bright)]">BUILT IN PUBLIC · MIT &amp; OPEN CORE · BOXODE.ORG</p>
+          <p className="text-[var(--flare-bright)]">BUILT IN PUBLIC · MIT &amp; OPEN CORE · BOXODE.ORG</p>
         </div>
       </div>
 

@@ -5,10 +5,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, sans-serif;
-  --font-display: var(--font-syne), var(--font-space-grotesk), sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-display-face), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-wordmark: var(--font-wordmark), var(--font-plex-sans), sans-serif;
+}
+
+/* Cross-document view transitions (2026 baseline): soft fade between routes */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-soft);
 }
 
 @layer base {
@@ -18,12 +30,13 @@
     scroll-behavior: smooth;
     color-scheme: dark;
     overflow-x: clip;
+    scroll-padding-top: calc(var(--nav-height) + 24px);
   }
 
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+    font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -32,66 +45,122 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-syne), var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-display-face), "Arial Narrow", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.28);
-    color: #ffffff;
+    background-color: var(--flare);
+    color: #060608;
   }
 
   :focus-visible {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--flare);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 3px;
   }
 }
 
-/* Subtle cosmic film grain */
+/* ---------- Atmosphere ---------- */
+
+/* Fine analog film grain via SVG noise */
 .cosmic-grain {
-  background-image:
-    radial-gradient(rgba(125, 211, 252, 0.35) 0.5px, transparent 0.5px),
-    radial-gradient(rgba(237, 241, 247, 0.25) 0.5px, transparent 0.5px);
-  background-size: 26px 26px;
-  background-position: 0 0, 13px 13px;
-  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
 }
 
-/* Architectural Swiss telemetry grid */
+/* Dotted star-chart grid (replaces the old hairline grid) */
 .orbital-grid {
+  background-image: radial-gradient(rgba(239, 234, 224, 0.22) 1px, transparent 1.2px);
+  background-size: 32px 32px;
+}
+
+/* Blueprint hairline grid for dense "instrument" areas */
+.chart-grid {
   background-image:
-    linear-gradient(to right, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(125, 211, 252, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(239, 234, 224, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 234, 224, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
-/* Liquid Glass Panel — smoked cosmic obsidian + top specular refraction */
-.liquid-glass {
+/* Mesh nebula: layered radial blooms, trend-aligned "aurora mesh" */
+.nebula-mesh {
+  background:
+    radial-gradient(60% 55% at 78% 18%, rgba(255, 90, 31, 0.26), transparent 70%),
+    radial-gradient(48% 46% at 92% 62%, rgba(200, 107, 255, 0.18), transparent 70%),
+    radial-gradient(40% 40% at 58% 8%, rgba(255, 201, 60, 0.1), transparent 70%);
+}
+
+/* Outlined display type */
+.text-outline {
+  color: var(--bg);
+  -webkit-text-fill-color: var(--bg);
+  -webkit-text-stroke: 3px var(--text);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.text-flare-gradient {
+  background: linear-gradient(100deg, #ffc93c 0%, #ff5a1f 45%, #c86bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Millimetre ruler edge used as a chapter divider */
+.ruler-top {
+  border-top: 1px solid var(--border-bright);
+  background-image:
+    repeating-linear-gradient(to right, var(--border-bright) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(to right, var(--border-bright) 0 1px, transparent 1px 80px);
+  background-size: 100% 4px, 100% 8px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Instrument Panel ----------
+   Opaque obsidian slab, hairline border and four registration corners. */
+.panel {
   position: relative;
-  background: linear-gradient(
-    158deg,
-    rgba(13, 21, 38, 0.84) 0%,
-    rgba(7, 11, 22, 0.9) 55%,
-    rgba(11, 16, 30, 0.86) 100%
-  );
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background:
+    linear-gradient(180deg, rgba(239, 234, 224, 0.035) 0%, rgba(239, 234, 224, 0) 38%),
+    var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  box-shadow:
-    inset 0 1px 0 0 rgba(186, 230, 253, 0.14),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
-    0 24px 64px -22px rgba(2, 4, 10, 0.94);
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
 }
 
-/* Beacon pulse */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  --c: var(--panel-tick, rgba(239, 234, 224, 0.55));
+  --l: 10px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
+}
+
+/* ---------- Motion primitives ---------- */
+
 @keyframes orbital-pulse {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 0 0 rgba(184, 242, 59, 0.6);
   }
   50% {
     opacity: 0.78;
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 7px rgba(184, 242, 59, 0);
   }
 }
 
@@ -99,22 +168,36 @@
   animation: orbital-pulse 2.4s ease-in-out infinite;
 }
 
-@keyframes cyan-beacon {
+@keyframes flare-beacon {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+    box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6);
   }
   50% {
     opacity: 0.78;
-    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+    box-shadow: 0 0 0 7px rgba(255, 90, 31, 0);
   }
 }
 
-.orbital-beacon-cyan {
-  animation: cyan-beacon 2.4s ease-in-out infinite;
+.orbital-beacon-flare {
+  animation: flare-beacon 2.4s ease-in-out infinite;
 }
 
-/* Orbital rings */
+@keyframes status-ping {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70%, 100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.status-beacon-ping {
+  animation: status-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 @keyframes orbit-spin {
   from {
     transform: rotate(0deg);
@@ -132,7 +215,6 @@
   animation: orbit-spin 60s linear infinite reverse;
 }
 
-/* Horizon atmospheric shimmer */
 @keyframes horizon-breathe {
   0%, 100% {
     opacity: 0.86;
@@ -148,7 +230,6 @@
   animation: horizon-breathe 8s ease-in-out infinite;
 }
 
-/* Shooting stars / cosmic meteors */
 @keyframes cosmic-meteor {
   0% {
     transform: translate3d(0, 0, 0) rotate(-28deg);
@@ -171,7 +252,6 @@
   animation: cosmic-meteor var(--meteor-duration, 9s) cubic-bezier(0.2, 0.8, 0.4, 1) var(--meteor-delay, 0s) infinite;
 }
 
-/* Traveling light thread along SVG paths */
 @keyframes thread-flow {
   0% {
     stroke-dashoffset: 260;
@@ -186,7 +266,6 @@
   animation: thread-flow 3.6s linear infinite;
 }
 
-/* Laser scanner sweep for WASM / ClearCut preview */
 @keyframes scanner-sweep {
   0%, 100% {
     transform: translateX(0%);
@@ -200,7 +279,6 @@
   animation: scanner-sweep 4.2s ease-in-out infinite;
 }
 
-/* Plasma ignition ring pulse */
 @keyframes plasma-ignite {
   0% {
     transform: scale(0.55);
@@ -216,7 +294,6 @@
   animation: plasma-ignite 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Radar ping */
 @keyframes radar-ping {
   0% {
     transform: scale(0.8);
@@ -232,7 +309,6 @@
   animation: radar-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Shimmer bar */
 @keyframes telemetry-scan {
   0% {
     transform: translateX(-100%);
@@ -246,12 +322,43 @@
   animation: telemetry-scan 2.8s ease-in-out infinite;
 }
 
-/* Automatic GPU relief for low-resource PCs (detected via QualityTierProvider) */
-html[data-quality="low"] .liquid-glass {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: rgba(8, 13, 25, 0.96);
-  box-shadow: 0 12px 30px -16px rgba(2, 4, 10, 0.85);
+/* Mission ticker */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 48s linear infinite;
+}
+
+/* Scroll-driven reveal (progressive enhancement; no JS) */
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 38%;
+  }
+  @keyframes reveal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ---------- Adaptive quality ---------- */
+
+html[data-quality="low"] .panel {
+  box-shadow: none;
 }
 
 html[data-quality="low"] .cosmic-grain,
@@ -260,7 +367,8 @@ html[data-quality="low"] .animate-cosmic-meteor {
 }
 
 html[data-quality="low"] .orbital-beacon,
-html[data-quality="low"] .orbital-beacon-cyan,
+html[data-quality="low"] .orbital-beacon-flare,
+html[data-quality="low"] .status-beacon-ping,
 html[data-quality="low"] .animate-orbit-slow,
 html[data-quality="low"] .animate-orbit-reverse,
 html[data-quality="low"] .horizon-glow,
@@ -268,6 +376,7 @@ html[data-quality="low"] .animate-thread-flow,
 html[data-quality="low"] .animate-scanner-sweep,
 html[data-quality="low"] .animate-plasma-ignite,
 html[data-quality="low"] .animate-radar-ping,
+html[data-quality="low"] .animate-ticker,
 html[data-quality="low"] .animate-telemetry-scan {
   animation: none !important;
 }
@@ -277,7 +386,8 @@ html[data-quality="low"] .animate-telemetry-scan {
     scroll-behavior: auto;
   }
   .orbital-beacon,
-  .orbital-beacon-cyan,
+  .orbital-beacon-flare,
+  .status-beacon-ping,
   .animate-orbit-slow,
   .animate-orbit-reverse,
   .horizon-glow,
@@ -286,7 +396,13 @@ html[data-quality="low"] .animate-telemetry-scan {
   .animate-scanner-sweep,
   .animate-plasma-ignite,
   .animate-radar-ping,
+  .animate-ticker,
+  .reveal-on-scroll,
   .animate-telemetry-scan {
+    animation: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none !important;
   }
 }

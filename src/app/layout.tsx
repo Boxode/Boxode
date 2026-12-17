@@ -1,35 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono, Space_Grotesk, Syne } from "next/font/google";
+import { Big_Shoulders, IBM_Plex_Mono, IBM_Plex_Sans, Unbounded } from "next/font/google";
 import { Navbar } from "@/features/layout/navigation/Navbar";
 import { Footer } from "@/features/layout/footer/Footer";
 import { CosmicCursorGlow } from "@/components/ui/CosmicCursorGlow";
 import { QualityTierProvider } from "@/providers/QualityTierProvider";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+const plexSans = IBM_Plex_Sans({
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const syne = Syne({
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
+/* Condensed launch-vehicle signage for headlines */
+const bigShoulders = Big_Shoulders({
+  variable: "--font-display-face",
   subsets: ["latin"],
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+/* Extended wordmark face, used only for the footer signature */
+const unbounded = Unbounded({
+  weight: ["800", "900"],
+  variable: "--font-wordmark",
   subsets: ["latin"],
   display: "swap",
 });
@@ -89,7 +90,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04060C",
+  themeColor: "#060608",
   colorScheme: "dark",
 };
 
@@ -99,13 +100,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${syne.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${plexSans.variable} ${bigShoulders.variable} ${plexMono.variable} ${unbounded.variable} dark h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
         <QualityTierProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[var(--z-skip)] focus:rounded-full focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#04060C]"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[var(--z-skip)] focus:rounded-[3px] focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#060608]"
           >
             Skip to main content
           </a>
