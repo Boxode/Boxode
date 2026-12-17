@@ -1,5 +1,5 @@
 export type ProjectCategory = "all" | "ui-systems" | "local-first";
-export type ProjectAura = "cyan" | "emerald" | "violet" | "amber";
+export type ProjectAura = "flare" | "ion" | "nebula" | "solar";
 
 export interface EcosystemProject {
   id: string;
@@ -39,7 +39,7 @@ export const BOXODE_PROJECTS: EcosystemProject[] = [
     status: "Active",
     license: "MIT",
     version: "v2.0",
-    aura: "cyan",
+    aura: "flare",
     repoUrl: "https://github.com/FabianHermar/DuneUI",
     websiteUrl: "https://duneui.dev",
     command: "git clone https://github.com/FabianHermar/DuneUI.git",
@@ -68,7 +68,7 @@ export const BOXODE_PROJECTS: EcosystemProject[] = [
     status: "Active",
     license: "MIT",
     version: "v1.4",
-    aura: "amber",
+    aura: "solar",
     repoUrl: "https://github.com/FabianHermar/neoicons",
     websiteUrl: "https://duneui.dev/icons",
     command: "git clone https://github.com/FabianHermar/neoicons.git",
@@ -97,7 +97,7 @@ export const BOXODE_PROJECTS: EcosystemProject[] = [
     status: "Active",
     license: "MIT",
     version: "v1.1",
-    aura: "emerald",
+    aura: "ion",
     repoUrl: "https://github.com/FabianHermar/clearcut-studio",
     websiteUrl: "https://ccut.app",
     command: "git clone https://github.com/FabianHermar/clearcut-studio.git",
@@ -128,7 +128,7 @@ export const BOXODE_PROJECTS: EcosystemProject[] = [
     licenseDetail:
       "Open Core: Core local editor engine, file format bindings, and community plugins are MIT-licensed; commercial team sync and enterprise packaging are source-available.",
     version: "v0.9",
-    aura: "violet",
+    aura: "nebula",
     repoUrl: "https://github.com/Boxode",
     websiteUrl: "https://getlooma.one",
     command: "gh repo list Boxode --limit 20",
@@ -155,7 +155,7 @@ export const ARCHITECTURE_LAYERS = [
     summary:
       "Every Boxode primitive compiles down to semantic HTML, Tailwind CSS v4 tokens, standalone SVGs, WebAssembly, and native Rust binaries—never opaque wrappers.",
     specs: ["Semantic HTML", "0 KB UI Runtime", "MIT / Open Core"],
-    accent: "cyan" as const,
+    accent: "flare" as const,
   },
   {
     index: "02",
@@ -164,7 +164,7 @@ export const ARCHITECTURE_LAYERS = [
     summary:
       "Software should respect the hardware it runs on. From in-browser WASM inference to local-only BYOK credentials and offline Tauri apps, user files remain on your machine.",
     specs: ["On-Device Compute", "Local BYOK Keys", "0 KB Telemetry"],
-    accent: "emerald" as const,
+    accent: "ion" as const,
   },
   {
     index: "03",
@@ -173,7 +173,7 @@ export const ARCHITECTURE_LAYERS = [
     summary:
       "Each tool stands independently with its own identity, while sharing strict TypeScript, adaptive hardware performance tiers, accessible controls, and zero production CVEs.",
     specs: ["Strict TypeScript", "Adaptive Perf Tiers", "WCAG AA Focus"],
-    accent: "violet" as const,
+    accent: "nebula" as const,
   },
 ];
 
@@ -191,13 +191,22 @@ export const ROADMAP_ORBITS = [
     orbit: "ORBIT 02",
     period: "Active",
     status: "In Progress" as const,
-    title: "Local-First Creative & Productivity Apps",
+    title: "ClearCut Studio & BYOK AI",
     description:
-      "Expanding ClearCut Studio's WASM pipeline and integrated BYOK multi-provider AI at ccut.app, while advancing Looma One's Rust + Tauri v2 engine.",
-    deliverables: ["ClearCut WASM v1.2", "Integrated BYOK AI", "Looma Native Beta"],
+      "Expanding ClearCut Studio's in-browser WASM pipeline and integrated Bring-Your-Own-Key multi-provider AI at ccut.app, all processed on-device.",
+    deliverables: ["ClearCut WASM v1.2", "Integrated BYOK AI", "Offline PWA"],
   },
   {
     orbit: "ORBIT 03",
+    period: "Building",
+    status: "In Progress" as const,
+    title: "Looma One & Upcoming Apps",
+    description:
+      "Advancing Looma One's Rust + Tauri v2 engine toward a stable release, and developing the next local-first applications that will join the Boxode ecosystem.",
+    deliverables: ["Looma Native Beta", "Docs · Sheets · Slides", "New local-first apps"],
+  },
+  {
+    orbit: "ORBIT 04",
     period: "Next",
     status: "Planned" as const,
     title: "Unified Boxode CLI & Component Registry",
@@ -206,7 +215,7 @@ export const ROADMAP_ORBITS = [
     deliverables: ["@boxode/cli Alpha", "Registry JSON Spec", "Starter Templates"],
   },
   {
-    orbit: "ORBIT 04",
+    orbit: "ORBIT 05",
     period: "Horizon",
     status: "Horizon" as const,
     title: "Community Governance & GitHub Sponsors",

@@ -34,7 +34,7 @@ export function EcosystemSection() {
   return (
     <section id="projects" className="relative z-[var(--z-content)] py-20 sm:py-28">
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col gap-8">
           <SectionHeader
             eyebrow="01 // Constellation"
             title="Shipped"
@@ -45,7 +45,7 @@ export function EcosystemSection() {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[#060A14]/90 p-1.5 backdrop-blur-md"
+            className="flex flex-wrap items-center gap-x-7 gap-y-2 self-start border-b border-[var(--border-subtle)]"
           >
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
@@ -54,15 +54,15 @@ export function EcosystemSection() {
                   key={cat.id}
                   type="button"
                   onClick={() => setCategory(cat.id)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    active ? "text-[#04060C]" : "text-[var(--muted-strong)] hover:text-[var(--text)]"
+                  className={`relative pb-3 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
+                    active ? "text-[var(--text)]" : "text-[var(--muted)] hover:text-[var(--text)]"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="ecosystem-filter-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[var(--text)]"
+                      className="absolute inset-x-0 -bottom-px h-[2px] bg-[var(--flare)]"
                     />
                   )}
                   <span className="relative z-10">{cat.label}</span>
@@ -78,7 +78,7 @@ export function EcosystemSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: EASE_ORBITAL }}
-          className="mt-10"
+          className="mt-12"
         >
           <ConstellationOrrery
             selectedId={selectedId}
@@ -87,7 +87,7 @@ export function EcosystemSection() {
         </motion.div>
 
         {/* Symmetric 2x2 Grid of Shipped Products (Incubator CLI lives cleanly in Roadmap) */}
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-14">
           {visibleProjects.map((project, idx) => (
             <ProjectCard
               key={project.id}

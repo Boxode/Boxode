@@ -6,11 +6,11 @@ export function OrreryBackdrop({ enableMeteors }: { enableMeteors: boolean }) {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-96 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -left-24 -top-24 h-72 w-96 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.16)_0%,transparent_70%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-96 rounded-full bg-[radial-gradient(circle,rgba(129,140,248,0.18)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-96 rounded-full bg-[radial-gradient(circle,rgba(200,107,255,0.18)_0%,transparent_70%)] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -47,14 +47,14 @@ export function OrreryBackdrop({ enableMeteors }: { enableMeteors: boolean }) {
                   left: m.left,
                   width: `${m.width}px`,
                   background:
-                    "linear-gradient(90deg, rgba(224,242,254,0.95) 0%, rgba(56,189,248,0.5) 32%, transparent 100%)",
-                  boxShadow: "0 0 8px rgba(56,189,248,0.6)",
+                    "linear-gradient(90deg, rgba(255,241,230,0.95) 0%, rgba(255,90,31,0.5) 32%, transparent 100%)",
+                  boxShadow: "0 0 8px rgba(255,90,31,0.6)",
                   "--meteor-duration": m.duration,
                   "--meteor-delay": m.delay,
                 } as CSSProperties
               }
             >
-              <span className="absolute -top-[1.5px] left-0 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_2px_rgba(125,211,252,0.95)]" />
+              <span className="absolute -top-[1.5px] left-0 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_2px_rgba(255,138,91,0.95)]" />
             </span>
           ))}
         </div>

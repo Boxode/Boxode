@@ -114,10 +114,10 @@ export function ConstellationOrrery({
   return (
     <div
       ref={containerRef}
-      className="liquid-glass relative overflow-hidden rounded-[var(--radius-lg)] border-[var(--border-medium)]"
+      className="panel relative overflow-hidden rounded-[var(--radius-lg)] border-[var(--border-medium)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#050914]/90 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#0b0a0e]/90 px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--flare-bright)]">
           <Compass size={13} />
           <span>Constellation Orrery · Select any node</span>
         </div>
@@ -126,7 +126,7 @@ export function ConstellationOrrery({
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--muted-strong)] transition-colors hover:border-[var(--border-cyan)] hover:text-[var(--text)]"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--muted-strong)] transition-colors hover:border-[var(--border-flare)] hover:text-[var(--text)]"
           >
             {paused ? <Play size={11} /> : <Pause size={11} />}
             <span>{paused ? "Resume Orbit" : "Freeze Orbit"}</span>
@@ -134,7 +134,7 @@ export function ConstellationOrrery({
         )}
       </div>
 
-      <div className="relative h-[340px] w-full overflow-hidden bg-[radial-gradient(ellipse_78%_72%_at_50%_50%,rgba(16,46,78,0.44)_0%,rgba(9,20,42,0.72)_48%,#03060e_88%)] sm:h-[380px]">
+      <div className="relative h-[340px] w-full overflow-hidden bg-[radial-gradient(ellipse_78%_72%_at_50%_50%,rgba(46,44,45,0.44)_0%,rgba(25,23,24,0.72)_48%,#03060e_88%)] sm:h-[380px]">
         <OrreryBackdrop enableMeteors={config.enableMeteors} />
 
         <svg
@@ -145,10 +145,10 @@ export function ConstellationOrrery({
         >
           <defs>
             <radialGradient id="boxodeCoreSphere" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#E0F2FE" />
-              <stop offset="32%" stopColor="#38BDF8" />
-              <stop offset="72%" stopColor="#1C4D70" />
-              <stop offset="100%" stopColor="#040814" />
+              <stop offset="0%" stopColor="#ffe6da" />
+              <stop offset="32%" stopColor="#ff5a1f" />
+              <stop offset="72%" stopColor="#5a1d0c" />
+              <stop offset="100%" stopColor="#09080b" />
             </radialGradient>
             {config.enableSvgGlowFilter && (
               <filter id="orbitalGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -183,7 +183,7 @@ export function ConstellationOrrery({
                   rx={cfg.rx}
                   ry={cfg.ry}
                   fill="none"
-                  stroke="rgba(203, 213, 225, 0.065)"
+                  stroke="rgba(239,234,224,0.065)"
                   strokeWidth="0.7"
                 />
               </g>
@@ -252,10 +252,10 @@ export function ConstellationOrrery({
                 <text
                   y="-20"
                   textAnchor="middle"
-                  fill="#EDF1F7"
+                  fill="#efeae0"
                   fontSize="12"
                   fontWeight="500"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-plex-mono), monospace"
                 >
                   {proj.name}
                 </text>
@@ -271,15 +271,15 @@ export function ConstellationOrrery({
               cy={ORRERY_CY}
               r="34"
               fill="url(#boxodeCoreSphere)"
-              stroke="#7DD3FC"
+              stroke="#ff8a5b"
               strokeOpacity="0.65"
               strokeWidth="1.2"
               filter={glowFilter}
             />
             <g transform={`translate(${ORRERY_CX - 12}, ${ORRERY_CY - 13})`}>
               <polygon points="12,1 23,7 12,13 1,7" fill="rgba(255,255,255,0.9)" />
-              <polygon points="1,7 12,13 12,25 1,19" fill="rgba(186,230,253,0.55)" />
-              <polygon points="23,7 12,13 12,25 23,19" fill="rgba(14,42,71,0.75)" />
+              <polygon points="1,7 12,13 12,25 1,19" fill="rgba(255,201,176,0.55)" />
+              <polygon points="23,7 12,13 12,25 23,19" fill="rgba(42,40,41,0.75)" />
             </g>
           </g>
 
@@ -306,10 +306,10 @@ export function ConstellationOrrery({
                 <text
                   y="26"
                   textAnchor="middle"
-                  fill="#EDF1F7"
+                  fill="#efeae0"
                   fontSize="12"
                   fontWeight="500"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-plex-mono), monospace"
                 >
                   {proj.name}
                 </text>
@@ -320,7 +320,7 @@ export function ConstellationOrrery({
       </div>
 
       {/* Bottom Selected Project Readout */}
-      <div className="flex flex-col justify-between gap-4 border-t border-[var(--border-subtle)] bg-[#050914]/95 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+      <div className="flex flex-col justify-between gap-4 border-t border-[var(--border-subtle)] bg-[#0b0a0e]/95 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
         <div className="flex flex-wrap items-center gap-3">
           <span
             className="h-2.5 w-2.5 rounded-full"
@@ -339,7 +339,7 @@ export function ConstellationOrrery({
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
           <a
             href={`#project-${lockedProject.id}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--muted-strong)] transition-colors hover:border-[var(--border-cyan)] hover:text-[var(--text)]"
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--muted-strong)] transition-colors hover:border-[var(--border-flare)] hover:text-[var(--text)]"
           >
             <span>View Demo</span>
           </a>
@@ -347,7 +347,7 @@ export function ConstellationOrrery({
             href={lockedProject.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--border-cyan)]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--border-flare)]"
           >
             <GitHubIcon size={12} />
             <span>GitHub</span>
@@ -357,7 +357,7 @@ export function ConstellationOrrery({
               href={lockedProject.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg bg-[var(--text)] px-3 py-1.5 font-mono text-xs font-medium text-[#04060C] transition-colors hover:bg-white"
+              className="inline-flex items-center gap-1 rounded-lg bg-[var(--text)] px-3 py-1.5 font-mono text-xs font-medium text-[#060608] transition-colors hover:bg-white"
             >
               <span>Try Live</span>
               <ArrowUpRight size={12} />
