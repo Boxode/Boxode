@@ -13,30 +13,30 @@ export const OBSERVATORY_STARS = [
 
 export const LAYER_THEME = [
   {
-    hex: "#38BDF8",
-    highlight: "#BAE6FD",
-    glow: "rgba(56,189,248,0.62)",
+    hex: "#ff5a1f",
+    highlight: "#ffc9b0",
+    glow: "rgba(255,90,31,0.62)",
     nebula:
-      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(56,189,248,0.22) 0%, rgba(14,42,71,0.34) 44%, rgba(4,7,16,0.96) 82%)",
+      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255,90,31,0.22) 0%, rgba(42,40,41,0.34) 44%, rgba(8,7,10,0.96) 82%)",
     gradient:
-      "radial-gradient(circle at 32% 28%, #E0F2FE 0%, #38BDF8 30%, #1C4D70 68%, #040814 100%)",
+      "radial-gradient(circle at 32% 28%, #ffe6da 0%, #ff5a1f 30%, #5a1d0c 68%, #09080b 100%)",
   },
   {
-    hex: "#10B981",
+    hex: "#b8f23b",
     highlight: "#A7F3D0",
-    glow: "rgba(16,185,129,0.62)",
+    glow: "rgba(184,242,59,0.62)",
     nebula:
-      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(16,185,129,0.22) 0%, rgba(6,78,59,0.3) 44%, rgba(4,7,16,0.96) 82%)",
+      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(184,242,59,0.22) 0%, rgba(47,45,46,0.3) 44%, rgba(8,7,10,0.96) 82%)",
     gradient:
-      "radial-gradient(circle at 32% 28%, #D1FAE5 0%, #34D399 28%, #065F46 68%, #030F0C 100%)",
+      "radial-gradient(circle at 32% 28%, #D1FAE5 0%, #34D399 28%, #065F46 68%, #0c0a0b 100%)",
   },
   {
-    hex: "#818CF8",
+    hex: "#c86bff",
     highlight: "#DDD6FE",
-    glow: "rgba(129,140,248,0.62)",
+    glow: "rgba(200,107,255,0.62)",
     nebula:
-      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(129,140,248,0.24) 0%, rgba(49,46,129,0.32) 44%, rgba(4,7,16,0.96) 82%)",
+      "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(200,107,255,0.24) 0%, rgba(49,46,129,0.32) 44%, rgba(8,7,10,0.96) 82%)",
     gradient:
-      "radial-gradient(circle at 32% 28%, #EDE9FE 0%, #A78BFA 28%, #4338CA 68%, #0B0820 100%)",
+      "radial-gradient(circle at 32% 28%, #EDE9FE 0%, #A78BFA 28%, #4338CA 68%, #131112 100%)",
   },
 ];

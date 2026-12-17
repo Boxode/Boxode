@@ -119,7 +119,7 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
     >
       <svg viewBox="0 0 320 320" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <circle cx={CX} cy={CY} r="148" fill="none" stroke={theme.hex} strokeOpacity="0.14" strokeWidth="1" strokeDasharray="2 7" />
-        <circle cx={CX} cy={CY} r="108" fill="none" stroke="rgba(237,241,247,0.06)" strokeWidth="1" />
+        <circle cx={CX} cy={CY} r="108" fill="none" stroke="rgba(239,234,224,0.06)" strokeWidth="1" />
         <line x1={CX} y1="6" x2={CX} y2="16" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
         <line x1={CX} y1="304" x2={CX} y2="314" stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
         <line x1="6" y1={CY} x2="16" y2={CY} stroke={theme.hex} strokeOpacity="0.45" strokeWidth="1.2" />
@@ -171,13 +171,13 @@ export function OrbitalGyroscopeCore({ activeLayer }: { activeLayer: number }) {
         className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-white/25 transition-all duration-700"
         style={{
           background: theme.gradient,
-          boxShadow: `0 0 60px -6px ${theme.glow}, inset -12px -14px 26px rgba(4,6,12,0.85)`,
+          boxShadow: `0 0 60px -6px ${theme.glow}, inset -12px -14px 26px rgba(6,6,8,0.85)`,
         }}
       >
         <svg viewBox="0 0 40 40" className="h-9 w-9 drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]">
           <polygon points="20,4 35,12 20,20 5,12" fill="rgba(255,255,255,0.92)" />
           <polygon points="5,12 20,20 20,36 5,28" fill="rgba(255,255,255,0.48)" />
-          <polygon points="35,12 20,20 20,36 35,28" fill="rgba(4,8,20,0.65)" />
+          <polygon points="35,12 20,20 20,36 35,28" fill="rgba(13,11,12,0.65)" />
         </svg>
       </div>
 
