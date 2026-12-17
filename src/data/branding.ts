@@ -34,58 +34,58 @@ export const LOGO_ASSETS = [
 ];
 
 export const COLOR_TOKENS = [
-  { name: "Cosmic Void", hex: "#04060C", token: "--bg", role: "Primary Canvas", contrast: "Base" },
-  { name: "Deep Space", hex: "#080C17", token: "--bg-elevated", role: "Elevated Surface", contrast: "Surface" },
-  { name: "Starlight Ink", hex: "#EDF1F7", token: "--text", role: "Primary Text", contrast: "17.4:1 AAA" },
-  { name: "Orbital Cyan", hex: "#38BDF8", token: "--cyan", role: "Primary Light Accent", contrast: "9.8:1 AAA" },
-  { name: "Horizon Steel", hex: "#1C4D70", token: "--horizon", role: "Planetary Atmosphere", contrast: "Ambient" },
-  { name: "Telemetry Emerald", hex: "#10B981", token: "--emerald", role: "Live Status / OSS", contrast: "7.7:1 AAA" },
-  { name: "Nova Violet", hex: "#818CF8", token: "--violet", role: "Compute / AI Accent", contrast: "6.4:1 AA+" },
-  { name: "Solar Amber", hex: "#F59E0B", token: "--amber", role: "Iconography Accent", contrast: "9.2:1 AAA" },
+  { name: "Cosmic Void", hex: "#060608", token: "--bg", role: "Primary Canvas", contrast: "Base" },
+  { name: "Deep Space", hex: "#0e0c11", token: "--bg-elevated", role: "Elevated Surface", contrast: "Surface" },
+  { name: "Bone Starlight", hex: "#efeae0", token: "--text", role: "Primary Text", contrast: "16.8:1 AAA" },
+  { name: "Solar Flare", hex: "#ff5a1f", token: "--flare", role: "Primary Light Accent", contrast: "6.5:1 AA" },
+  { name: "Ember Horizon", hex: "#5a1d0c", token: "--horizon", role: "Planetary Atmosphere", contrast: "Ambient" },
+  { name: "Ion Signal", hex: "#b8f23b", token: "--ion", role: "Live Status / OSS", contrast: "15.3:1 AAA" },
+  { name: "Nebula Bloom", hex: "#c86bff", token: "--nebula", role: "Compute / AI Accent", contrast: "6.8:1 AA" },
+  { name: "Solar Gold", hex: "#ffc93c", token: "--solar", role: "Iconography Accent", contrast: "13.2:1 AAA" },
 ];
 
 export const CSS_TOKEN_SNIPPET = `:root {
-  --boxode-bg: #04060c;
-  --boxode-surface: #080c17;
-  --boxode-text: #edf1f7;
-  --boxode-cyan: #38bdf8;
-  --boxode-horizon: #1c4d70;
-  --boxode-emerald: #10b981;
-  --boxode-violet: #818cf8;
-  --boxode-amber: #f59e0b;
+  --boxode-bg: #060608;
+  --boxode-surface: #0e0c11;
+  --boxode-text: #efeae0;
+  --boxode-flare: #ff5a1f;
+  --boxode-horizon: #5a1d0c;
+  --boxode-ion: #b8f23b;
+  --boxode-nebula: #c86bff;
+  --boxode-solar: #ffc93c;
 }`;
 
 export const TYPOGRAPHY_SPECS = [
   {
     role: "Display / Headlines",
-    family: "Syne",
-    weights: "500 · 600 · 700 · 800",
-    tracking: "-0.035em to -0.04em",
-    sampleClass: "font-display text-3xl font-bold tracking-[-0.035em]",
+    family: "Big Shoulders",
+    weights: "700 · 800 · 900 (uppercase)",
+    tracking: "0em to +0.01em",
+    sampleClass: "font-display text-4xl font-black uppercase leading-[0.9]",
     sample: "Built for the next orbit.",
   },
   {
     role: "UI & Body Copy",
-    family: "Space Grotesk",
-    weights: "400 · 500 · 600 · 700",
-    tracking: "-0.01em to 0em",
+    family: "IBM Plex Sans",
+    weights: "400 · 500 · 600",
+    tracking: "0em",
     sampleClass: "font-sans text-xl",
     sample: "Zero lock-in, local-first engineering for modern developers.",
   },
   {
-    role: "Editorial Italic Accent",
-    family: "Instrument Serif",
-    weights: "400 Italic",
-    tracking: "0em",
-    sampleClass: "font-serif text-3xl italic",
-    sample: "Open-source craft in deep space.",
+    role: "Wordmark Signature",
+    family: "Unbounded",
+    weights: "800 · 900",
+    tracking: "-0.04em",
+    sampleClass: "font-[family-name:var(--font-wordmark)] text-3xl font-black tracking-[-0.04em]",
+    sample: "Boxode",
   },
   {
     role: "Telemetry & Terminal",
-    family: "JetBrains Mono",
+    family: "IBM Plex Mono",
     weights: "400 · 500 · 600",
-    tracking: "+0.08em to +0.16em (uppercase)",
-    sampleClass: "font-mono text-sm text-[var(--cyan-bright)]",
+    tracking: "+0.14em to +0.2em (uppercase)",
+    sampleClass: "font-mono text-sm text-[var(--flare-bright)]",
     sample: "$ gh repo list Boxode --limit 10 // ALL SYSTEMS ORBITAL",
   },
 ];
