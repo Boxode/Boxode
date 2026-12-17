@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useQualityTier } from "@/providers/QualityTierProvider";
 import type { ProjectAura } from "@/data/ecosystem";
 
-interface LiquidGlassCardProps extends HTMLAttributes<HTMLDivElement> {
+interface InstrumentPanelProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   aura?: ProjectAura | "neutral";
   spotlight?: boolean;
@@ -13,37 +13,45 @@ interface LiquidGlassCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const AURA_BORDER: Record<ProjectAura | "neutral", string> = {
-  neutral: "border-[var(--border-subtle)] hover:border-[var(--border-medium)]",
-  cyan: "border-[rgba(56,189,248,0.22)] hover:border-[rgba(56,189,248,0.5)]",
-  emerald: "border-[rgba(16,185,129,0.22)] hover:border-[rgba(16,185,129,0.5)]",
-  violet: "border-[rgba(129,140,248,0.22)] hover:border-[rgba(129,140,248,0.5)]",
-  amber: "border-[rgba(245,158,11,0.22)] hover:border-[rgba(245,158,11,0.5)]",
+  neutral: "border-[var(--border-subtle)] hover:border-[var(--border-bright)]",
+  flare: "border-[rgba(255,90,31,0.24)] hover:border-[rgba(255,90,31,0.6)]",
+  ion: "border-[rgba(184,242,59,0.22)] hover:border-[rgba(184,242,59,0.55)]",
+  nebula: "border-[rgba(200,107,255,0.24)] hover:border-[rgba(200,107,255,0.6)]",
+  solar: "border-[rgba(255,201,60,0.24)] hover:border-[rgba(255,201,60,0.6)]",
+};
+
+const AURA_TICK: Record<ProjectAura | "neutral", string> = {
+  neutral: "rgba(239,234,224,0.5)",
+  flare: "#ff5a1f",
+  ion: "#b8f23b",
+  nebula: "#c86bff",
+  solar: "#ffc93c",
 };
 
 const AURA_TOP_RIM: Record<ProjectAura | "neutral", string> = {
-  neutral: "from-transparent via-[rgba(237,241,247,0.25)] to-transparent",
-  cyan: "from-transparent via-[#38BDF8]/80 to-transparent",
-  emerald: "from-transparent via-[#10B981]/80 to-transparent",
-  violet: "from-transparent via-[#818CF8]/80 to-transparent",
-  amber: "from-transparent via-[#F59E0B]/80 to-transparent",
+  neutral: "from-transparent via-[rgba(239,234,224,0.25)] to-transparent",
+  flare: "from-transparent via-[#ff5a1f]/80 to-transparent",
+  ion: "from-transparent via-[#b8f23b]/80 to-transparent",
+  nebula: "from-transparent via-[#c86bff]/80 to-transparent",
+  solar: "from-transparent via-[#ffc93c]/80 to-transparent",
 };
 
 const AURA_SPOTLIGHT: Record<ProjectAura | "neutral", string> = {
-  neutral: "rgba(237, 241, 247, 0.08)",
-  cyan: "rgba(56, 189, 248, 0.16)",
-  emerald: "rgba(16, 185, 129, 0.16)",
-  violet: "rgba(129, 140, 248, 0.16)",
-  amber: "rgba(245, 158, 11, 0.16)",
+  neutral: "rgba(239,234,224,0.08)",
+  flare: "rgba(255,90,31,0.16)",
+  ion: "rgba(184,242,59,0.16)",
+  nebula: "rgba(200,107,255,0.16)",
+  solar: "rgba(255,201,60,0.16)",
 };
 
-export function LiquidGlassCard({
+export function InstrumentPanel({
   children,
   aura = "neutral",
   spotlight = true,
   interactive = true,
   className,
   ...props
-}: LiquidGlassCardProps) {
+}: InstrumentPanelProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const { config, tier } = useQualityTier();
   const [state, setState] = useState({ x: 0, y: 0, opacity: 0, rotX: 0, rotY: 0 });
@@ -57,8 +65,8 @@ export function LiquidGlassCard({
     const enableTilt = interactive && config.enableCardTilt;
     const normX = (x / rect.width - 0.5) * 2;
     const normY = (y / rect.height - 0.5) * 2;
-    const rotY = enableTilt ? normX * 2.4 : 0;
-    const rotX = enableTilt ? -normY * 2.4 : 0;
+    const rotY = enableTilt ? normX * 1.6 : 0;
+    const rotX = enableTilt ? -normY * 1.6 : 0;
 
     setState({ x, y, opacity: spotlight ? 1 : 0, rotX, rotY });
   }
@@ -73,14 +81,17 @@ export function LiquidGlassCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={
-        interactive
-          ? {
-              transform: `perspective(1100px) rotateX(${state.rotX.toFixed(2)}deg) rotateY(${state.rotY.toFixed(2)}deg)`,
-            }
-          : undefined
+        {
+          "--panel-tick": AURA_TICK[aura],
+          ...(interactive
+            ? {
+                transform: `perspective(1100px) rotateX(${state.rotX.toFixed(2)}deg) rotateY(${state.rotY.toFixed(2)}deg)`,
+              }
+            : null),
+        } as CSSProperties
       }
       className={cn(
-        "liquid-glass group relative overflow-hidden rounded-[var(--radius-lg)] transition-[border-color,transform,box-shadow] duration-300 ease-[var(--ease-orbital)] will-change-transform",
+        "panel group relative overflow-hidden rounded-[var(--radius-md)] transition-[border-color,transform,box-shadow] duration-300 ease-[var(--ease-orbital)] will-change-transform",
         AURA_BORDER[aura],
         interactive && "hover:shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]",
         className
