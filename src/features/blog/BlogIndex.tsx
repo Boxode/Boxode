@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { BLOG_POSTS, type BlogCategory } from "@/data/blog";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { InstrumentPanel } from "@/components/ui/InstrumentPanel";
 
 const CATEGORIES: ("All" | BlogCategory)[] = [
   "All",
@@ -33,9 +33,9 @@ export function BlogIndex() {
               key={cat}
               type="button"
               onClick={() => setSelected(cat)}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
+              className={`rounded-[var(--radius-sm)] border px-4 py-1.5 font-mono text-xs transition-colors ${
                 active
-                  ? "border-[var(--border-cyan)] bg-[var(--text)] font-medium text-[#04060C]"
+                  ? "border-[var(--border-flare)] bg-[var(--text)] font-medium text-[#060608]"
                   : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--muted-strong)] hover:border-[var(--border-medium)] hover:text-[var(--text)]"
               }`}
             >
@@ -53,11 +53,11 @@ export function BlogIndex() {
             href={`/blog/${post.slug}`}
             className={post.featured && selected === "All" ? "md:col-span-2" : ""}
           >
-            <LiquidGlassCard aura={post.aura} className="h-full">
+            <InstrumentPanel aura={post.aura} className="h-full">
               <article className="flex h-full flex-col justify-between p-6 sm:p-8">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="rounded-full border border-[var(--border-cyan)] bg-[rgba(56,189,248,0.1)] px-3 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+                    <span className="rounded-[var(--radius-sm)] border border-[var(--border-flare)] bg-[rgba(255,90,31,0.1)] px-3 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--flare-bright)]">
                       {post.category}
                     </span>
                     <div className="flex items-center gap-3 font-mono text-[0.68rem] text-[var(--muted)]">
@@ -72,7 +72,7 @@ export function BlogIndex() {
                     </div>
                   </div>
 
-                  <h2 className="mt-5 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--text)] transition-colors group-hover:text-[var(--cyan-bright)] sm:text-3xl">
+                  <h2 className="mt-5 font-display text-2xl font-bold tracking-[0.01em] text-[var(--text)] transition-colors group-hover:text-[var(--flare-bright)] sm:text-3xl">
                     {post.title}
                   </h2>
 
@@ -85,7 +85,7 @@ export function BlogIndex() {
                   <span className="text-[var(--muted)]">
                     {post.author.name} · {post.author.role}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[var(--cyan-bright)]">
+                  <span className="inline-flex items-center gap-1 text-[var(--flare-bright)]">
                     Read article
                     <ArrowUpRight
                       size={13}
@@ -94,7 +94,7 @@ export function BlogIndex() {
                   </span>
                 </div>
               </article>
-            </LiquidGlassCard>
+            </InstrumentPanel>
           </Link>
         ))}
       </div>

@@ -9,7 +9,7 @@ export const duneuiV4Post: BlogPost = {
   date: "2026-10-18",
   readTime: "8 min read",
   author: { name: "Fabian Hermar", role: "Founder, Boxode" },
-  aura: "cyan",
+  aura: "flare",
   repoUrl: "https://github.com/FabianHermar/DuneUI",
   issuesUrl: "https://github.com/FabianHermar/DuneUI/issues",
   liveUrl: "https://duneui.dev",

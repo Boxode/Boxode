@@ -9,7 +9,7 @@ export const clearcutWasmPost: BlogPost = {
   date: "2026-09-29",
   readTime: "9 min read",
   author: { name: "Fabian Hermar", role: "Founder, Boxode" },
-  aura: "emerald",
+  aura: "ion",
   repoUrl: "https://github.com/FabianHermar/clearcut-studio",
   issuesUrl: "https://github.com/FabianHermar/clearcut-studio/issues",
   liveUrl: "https://ccut.app",

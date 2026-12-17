@@ -9,7 +9,7 @@ export const duneuiIconsPost: BlogPost = {
   date: "2026-08-14",
   readTime: "6 min read",
   author: { name: "Fabian Hermar", role: "Founder, Boxode" },
-  aura: "amber",
+  aura: "solar",
   repoUrl: "https://github.com/FabianHermar/neoicons",
   issuesUrl: "https://github.com/FabianHermar/neoicons/issues",
   liveUrl: "https://duneui.dev/icons",

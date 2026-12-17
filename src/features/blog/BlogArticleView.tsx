@@ -14,7 +14,7 @@ import {
   User,
 } from "lucide-react";
 import type { BlogCallout, BlogPost } from "@/data/blog";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { InstrumentPanel } from "@/components/ui/InstrumentPanel";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { useClipboard } from "@/lib/use-clipboard";
 
@@ -23,21 +23,21 @@ const CALLOUT_STYLES: Record<
   { border: string; bg: string; label: string; icon: typeof Info }
 > = {
   note: {
-    border: "border-[rgba(56,189,248,0.3)]",
-    bg: "bg-[rgba(56,189,248,0.07)]",
-    label: "text-[#7DD3FC]",
+    border: "border-[rgba(255,90,31,0.3)]",
+    bg: "bg-[rgba(255,90,31,0.07)]",
+    label: "text-[#ff8a5b]",
     icon: Info,
   },
   tip: {
-    border: "border-[rgba(16,185,129,0.3)]",
-    bg: "bg-[rgba(16,185,129,0.07)]",
-    label: "text-[#6EE7B7]",
+    border: "border-[rgba(184,242,59,0.3)]",
+    bg: "bg-[rgba(184,242,59,0.07)]",
+    label: "text-[#d6ff7a]",
     icon: Lightbulb,
   },
   security: {
-    border: "border-[rgba(245,158,11,0.32)]",
-    bg: "bg-[rgba(245,158,11,0.07)]",
-    label: "text-[#FDE68A]",
+    border: "border-[rgba(255,201,60,0.32)]",
+    bg: "bg-[rgba(255,201,60,0.07)]",
+    label: "text-[#ffe9a3]",
     icon: ShieldAlert,
   },
 };
@@ -57,7 +57,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
         {/* Author & Reading Meta Strip */}
         <div className="mb-8 flex flex-wrap items-center gap-4 border-y border-[var(--border-subtle)] py-4 font-mono text-xs text-[var(--muted)]">
           <span className="inline-flex items-center gap-1.5 text-[var(--text)]">
-            <User size={13} className="text-[var(--cyan)]" />
+            <User size={13} className="text-[var(--flare)]" />
             {post.author.name} · {post.author.role}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -71,14 +71,14 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
         </div>
 
         {/* Key Takeaways / TL;DR Box */}
-        <div className="mb-10 rounded-[16px] border border-[rgba(125,211,252,0.22)] bg-[#060E1E]/80 p-6">
-          <div className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+        <div className="mb-10 rounded-[16px] border border-[rgba(255,138,91,0.22)] bg-[#0d0b10]/80 p-6">
+          <div className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
             KEY TAKEAWAYS // TL;DR
           </div>
           <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--muted-strong)]">
             {post.tldr.map((point, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cyan)]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--flare)]" />
                 <span>{point}</span>
               </li>
             ))}
@@ -95,7 +95,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
 
             return (
               <section key={section.id} id={section.id} className="scroll-mt-28 space-y-4">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-[1.75rem]">
+                <h2 className="font-display text-2xl font-bold tracking-[0.01em] text-[var(--text)] sm:text-[1.75rem]">
                   {section.heading}
                 </h2>
 
@@ -113,7 +113,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                     {section.bullets.map((item) => (
                       <li
                         key={item.lead}
-                        className="rounded-[12px] border border-[var(--border-subtle)] bg-[#060B16]/75 p-4 text-sm leading-relaxed"
+                        className="rounded-[12px] border border-[var(--border-subtle)] bg-[#0b0a0e]/75 p-4 text-sm leading-relaxed"
                       >
                         <strong className="font-display text-[var(--text)]">
                           {item.lead}:{" "}
@@ -125,8 +125,8 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 )}
 
                 {section.code && (
-                  <div className="overflow-hidden rounded-[12px] border border-[var(--border-medium)] bg-[#040813]">
-                    <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[#070D1D] px-4 py-2 font-mono text-[0.66rem] text-[var(--muted)]">
+                  <div className="overflow-hidden rounded-[12px] border border-[var(--border-medium)] bg-[#09080b]">
+                    <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[#121011] px-4 py-2 font-mono text-[0.66rem] text-[var(--muted)]">
                       <span>{section.codeTitle ?? "code"}</span>
                       <button
                         type="button"
@@ -135,7 +135,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                       >
                         {copiedKey === section.id ? (
                           <>
-                            <Check size={11} className="text-[var(--emerald-bright)]" />
+                            <Check size={11} className="text-[var(--ion-bright)]" />
                             <span>Copied</span>
                           </>
                         ) : (
@@ -146,7 +146,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                         )}
                       </button>
                     </div>
-                    <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--cyan-bright)]">
+                    <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--flare-bright)]">
                       <code>{section.code}</code>
                     </pre>
                   </div>
@@ -174,9 +174,9 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
 
         {/* Dedicated Bug Reporting & Feedback Footer Card */}
         <div className="mt-14">
-          <LiquidGlassCard aura={post.aura}>
+          <InstrumentPanel aura={post.aura}>
             <div className="p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[var(--flare-bright)]">
                 <Bug size={13} />
                 <span>FOUND AN ISSUE OR WANT TO CONTRIBUTE?</span>
               </div>
@@ -187,7 +187,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 Spotted a bug, broken snippet, or accessibility edge case? Open a detailed issue on
                 GitHub with reproduction steps, OS/browser info, and expected behavior. For
                 security-sensitive findings, please report privately via our{" "}
-                <Link href="/security" className="text-[var(--cyan-bright)] underline">
+                <Link href="/security" className="text-[var(--flare-bright)] underline">
                   Security Policy
                 </Link>
                 .
@@ -197,7 +197,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                   href={post.issuesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--text)] px-5 text-xs font-medium text-[#04060C] transition-colors hover:bg-white"
+                  className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text)] px-5 text-xs font-medium text-[#060608] transition-colors hover:bg-white"
                 >
                   <GitHubIcon size={14} />
                   <span>Report an Issue on GitHub</span>
@@ -207,13 +207,13 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                   href={post.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-cyan)]"
+                  className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-medium)] bg-[var(--surface)] px-5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--border-flare)]"
                 >
                   <span>View Repository</span>
                 </a>
               </div>
             </div>
-          </LiquidGlassCard>
+          </InstrumentPanel>
         </div>
 
         {/* Related Articles */}
@@ -225,16 +225,16 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {related.map((item) => (
                 <Link key={item.slug} href={`/blog/${item.slug}`}>
-                  <LiquidGlassCard aura={item.aura} className="h-full">
+                  <InstrumentPanel aura={item.aura} className="h-full">
                     <div className="p-5">
-                      <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--cyan-bright)]">
+                      <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--flare-bright)]">
                         {item.category} · {item.readTime}
                       </span>
-                      <h4 className="mt-2 font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--cyan-bright)]">
+                      <h4 className="mt-2 font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--flare-bright)]">
                         {item.title}
                       </h4>
                     </div>
-                  </LiquidGlassCard>
+                  </InstrumentPanel>
                 </Link>
               ))}
             </div>
@@ -245,7 +245,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
       {/* Sticky Table of Contents Sidebar */}
       <aside className="hidden lg:col-span-4 lg:block">
         <div className="sticky top-28 space-y-6">
-          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#060B16]/85 p-5 backdrop-blur-md">
+          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85 p-5 backdrop-blur-md">
             <div className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
               ON THIS PAGE
             </div>
@@ -254,7 +254,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="flex items-start gap-2.5 text-xs leading-snug text-[var(--muted-strong)] transition-colors hover:text-[var(--cyan-bright)]"
+                  className="flex items-start gap-2.5 text-xs leading-snug text-[var(--muted-strong)] transition-colors hover:text-[var(--flare-bright)]"
                 >
                   <span className="font-mono text-[0.64rem] text-[var(--muted)]">
                     0{idx + 1}
@@ -265,7 +265,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
             </nav>
           </div>
 
-          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#060B16]/85 p-5">
+          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85 p-5">
             <div className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
               PROJECT LINKS
             </div>
@@ -274,7 +274,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 href={post.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-2 text-[var(--text)] transition-colors hover:border-[var(--border-cyan)]"
+                className="inline-flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-2 text-[var(--text)] transition-colors hover:border-[var(--border-flare)]"
               >
                 <span>GitHub Repository</span>
                 <ArrowUpRight size={13} />
@@ -283,7 +283,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 href={post.issuesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-2 text-[var(--muted-strong)] transition-colors hover:border-[var(--border-cyan)] hover:text-[var(--text)]"
+                className="inline-flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-2 text-[var(--muted-strong)] transition-colors hover:border-[var(--border-flare)] hover:text-[var(--text)]"
               >
                 <span>Report a Bug</span>
                 <Bug size={13} />
@@ -293,7 +293,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                   href={post.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between rounded-lg border border-[var(--border-cyan)] bg-[rgba(56,189,248,0.12)] px-3.5 py-2 text-[var(--cyan-bright)] transition-colors hover:bg-[rgba(56,189,248,0.2)]"
+                  className="inline-flex items-center justify-between rounded-lg border border-[var(--border-flare)] bg-[rgba(255,90,31,0.12)] px-3.5 py-2 text-[var(--flare-bright)] transition-colors hover:bg-[rgba(255,90,31,0.2)]"
                 >
                   <span>Open Live Site</span>
                   <ArrowUpRight size={13} />

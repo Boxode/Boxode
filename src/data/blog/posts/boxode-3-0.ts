@@ -9,7 +9,7 @@ export const boxode30Post: BlogPost = {
   date: "2026-11-23",
   readTime: "7 min read",
   author: { name: "Fabian Hermar", role: "Founder, Boxode" },
-  aura: "cyan",
+  aura: "flare",
   featured: true,
   repoUrl: "https://github.com/Boxode",
   issuesUrl: "https://github.com/Boxode",
