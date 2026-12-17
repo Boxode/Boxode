@@ -11,7 +11,7 @@ import {
   MessageSquareCode,
   ShieldAlert,
 } from "lucide-react";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { InstrumentPanel } from "@/components/ui/InstrumentPanel";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { useClipboard } from "@/lib/use-clipboard";
 import {
@@ -29,7 +29,7 @@ const CHANNELS = [
       "Submit pull requests, propose new primitives, or open architectural RFCs across DuneUI, DuneUI Icons, ClearCut Studio, and Looma One.",
     action: "Open Boxode Org",
     href: "https://github.com/Boxode",
-    aura: "cyan" as const,
+    aura: "flare" as const,
   },
   {
     icon: Bug,
@@ -39,7 +39,7 @@ const CHANNELS = [
       "Found a broken layout, WASM memory edge case, or TypeScript regression? File a reproducible issue directly in the project's repository.",
     action: "Browse Issues",
     href: "https://github.com/FabianHermar",
-    aura: "amber" as const,
+    aura: "solar" as const,
   },
   {
     icon: HeartHandshake,
@@ -49,7 +49,7 @@ const CHANNELS = [
       "Sponsor ongoing open-source maintenance, fund a roadmap milestone, or explore developer-tooling partnerships directly with the founder.",
     action: "Connect with Founder",
     href: "https://github.com/FabianHermar",
-    aura: "emerald" as const,
+    aura: "ion" as const,
   },
   {
     icon: MessageSquareCode,
@@ -59,7 +59,7 @@ const CHANNELS = [
       "Follow release announcements, design-system drops, and behind-the-scenes engineering logs as we build Boxode in public.",
     action: "Follow on X",
     href: "https://x.com/BoxodeHQ",
-    aura: "violet" as const,
+    aura: "nebula" as const,
   },
 ];
 
@@ -69,16 +69,16 @@ export function ContributeHub() {
   return (
     <div className="space-y-16">
       {/* Contribution Telemetry Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#060B16]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-medium)] bg-[#0b0a0e]/90 px-5 py-3.5 font-mono text-[0.7rem] text-[var(--muted-strong)]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-[var(--emerald-bright)]">
-            <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+          <span className="inline-flex items-center gap-1.5 text-[var(--ion-bright)]">
+            <span className="orbital-beacon h-1.5 w-1.5 rounded-full bg-[var(--ion)]" />
             ACCEPTING PRs &amp; RFCs
           </span>
           <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 sm:inline-block" />
           <span>MIT &amp; OPEN CORE · INBOUND = OUTBOUND</span>
         </div>
-        <Link href="/security" className="text-[var(--cyan-bright)] hover:underline">
+        <Link href="/security" className="text-[var(--flare-bright)] hover:underline">
           Security Disclosure →
         </Link>
       </div>
@@ -86,7 +86,7 @@ export function ContributeHub() {
       {/* 01 Direct Collaboration Channels */}
       <section>
         <div className="mb-6">
-          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
             01 // CHANNELS
           </span>
           <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -98,11 +98,11 @@ export function ContributeHub() {
           {CHANNELS.map((channel) => {
             const Icon = channel.icon;
             return (
-              <LiquidGlassCard key={channel.title} aura={channel.aura}>
+              <InstrumentPanel key={channel.title} aura={channel.aura}>
                 <div className="flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--surface)] text-[var(--cyan-bright)]">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--surface)] text-[var(--flare-bright)]">
                         <Icon size={18} />
                       </span>
                       <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
@@ -122,7 +122,7 @@ export function ContributeHub() {
                       href={channel.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:text-[var(--cyan-bright)]"
+                      className="group inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:text-[var(--flare-bright)]"
                     >
                       <span>{channel.action}</span>
                       <ArrowUpRight
@@ -132,7 +132,7 @@ export function ContributeHub() {
                     </a>
                   </div>
                 </div>
-              </LiquidGlassCard>
+              </InstrumentPanel>
             );
           })}
         </div>
@@ -141,7 +141,7 @@ export function ContributeHub() {
       {/* 02 Contributor Workflow */}
       <section>
         <div className="mb-6">
-          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
             02 // WORKFLOW
           </span>
           <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -155,11 +155,11 @@ export function ContributeHub() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {CONTRIBUTE_WORKFLOW.map((item) => (
-            <LiquidGlassCard key={item.step} aura="cyan">
+            <InstrumentPanel key={item.step} aura="flare">
               <div className="flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-semibold text-[var(--cyan-bright)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--flare-bright)]">
                       STEP {item.step}
                     </span>
                     <span className="h-px flex-1 bg-[var(--border-subtle)]" />
@@ -172,9 +172,9 @@ export function ContributeHub() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-2 rounded-[10px] border border-[var(--border-subtle)] bg-[#040813] px-3.5 py-2.5 font-mono text-xs">
+                <div className="mt-5 flex items-center justify-between gap-2 rounded-[10px] border border-[var(--border-subtle)] bg-[#09080b] px-3.5 py-2.5 font-mono text-xs">
                   <div className="min-w-0 truncate text-[var(--text)]">
-                    <span className="mr-2 text-[var(--cyan)]">$</span>
+                    <span className="mr-2 text-[var(--flare)]">$</span>
                     <span>{item.command}</span>
                   </div>
                   <button
@@ -185,7 +185,7 @@ export function ContributeHub() {
                   >
                     {copiedKey === item.step ? (
                       <>
-                        <Check size={11} className="text-[var(--emerald-bright)]" />
+                        <Check size={11} className="text-[var(--ion-bright)]" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -197,7 +197,7 @@ export function ContributeHub() {
                   </button>
                 </div>
               </div>
-            </LiquidGlassCard>
+            </InstrumentPanel>
           ))}
         </div>
       </section>
@@ -205,7 +205,7 @@ export function ContributeHub() {
       {/* 03 Repository Contribution Matrix */}
       <section>
         <div className="mb-6">
-          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
             03 // REPOSITORY INDEX
           </span>
           <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
@@ -213,10 +213,10 @@ export function ContributeHub() {
           </h2>
         </div>
 
-        <div className="overflow-x-auto rounded-[16px] border border-[var(--border-medium)] bg-[#040812]">
+        <div className="overflow-x-auto rounded-[16px] border border-[var(--border-medium)] bg-[#09080b]">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[var(--border-subtle)] bg-[#070E1E] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--cyan-bright)]">
+              <tr className="border-b border-[var(--border-subtle)] bg-[#100e13] font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--flare-bright)]">
                 <th className="px-5 py-3.5 font-medium">Project</th>
                 <th className="px-5 py-3.5 font-medium">Core Stack</th>
                 <th className="px-5 py-3.5 font-medium">High-Impact Contributions</th>
@@ -229,7 +229,7 @@ export function ContributeHub() {
                   <td className="px-5 py-4 font-mono font-semibold text-[var(--text)]">
                     {row.name}
                   </td>
-                  <td className="px-5 py-4 font-mono text-[0.68rem] text-[var(--cyan-bright)]">
+                  <td className="px-5 py-4 font-mono text-[0.68rem] text-[var(--flare-bright)]">
                     {row.stack}
                   </td>
                   <td className="px-5 py-4 leading-relaxed text-[var(--muted-strong)]">
@@ -241,7 +241,7 @@ export function ContributeHub() {
                         href={row.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--cyan-bright)]"
+                        className="inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--flare-bright)]"
                       >
                         <GitHubIcon size={12} />
                         <span>Repo</span>
@@ -250,7 +250,7 @@ export function ContributeHub() {
                         href={row.issuesUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--muted-strong)] hover:text-[var(--cyan-bright)]"
+                        className="inline-flex items-center gap-1 text-[var(--muted-strong)] hover:text-[var(--flare-bright)]"
                       >
                         <span>Issues</span>
                         <ArrowUpRight size={11} />
@@ -268,7 +268,7 @@ export function ContributeHub() {
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <div className="mb-5">
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cyan-bright)]">
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--flare-bright)]">
               04 // QUALITY BAR
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)]">
@@ -279,7 +279,7 @@ export function ContributeHub() {
             {PR_CHECKLIST.map((item) => (
               <div
                 key={item.lead}
-                className="rounded-[14px] border border-[var(--border-subtle)] bg-[#060B16]/85 p-5"
+                className="rounded-[14px] border border-[var(--border-subtle)] bg-[#0b0a0e]/85 p-5"
               >
                 <h3 className="font-display text-sm font-bold text-[var(--text)]">{item.lead}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted-strong)]">
@@ -291,9 +291,9 @@ export function ContributeHub() {
         </div>
 
         <div className="lg:col-span-4 lg:pt-12">
-          <div className="flex h-full flex-col justify-between rounded-[18px] border border-[rgba(245,158,11,0.3)] bg-[rgba(245,158,11,0.06)] p-6">
+          <div className="flex h-full flex-col justify-between rounded-[18px] border border-[rgba(255,201,60,0.3)] bg-[rgba(255,201,60,0.06)] p-6">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[#FDE68A]">
+              <div className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[#ffe9a3]">
                 <ShieldAlert size={14} />
                 <span>SECURITY REPORTS</span>
               </div>
@@ -307,7 +307,7 @@ export function ContributeHub() {
             </div>
             <Link
               href="/security"
-              className="mt-6 inline-flex items-center justify-between rounded-lg border border-[rgba(245,158,11,0.35)] bg-[#0A0904]/70 px-4 py-2.5 font-mono text-xs text-[#FDE68A] transition-colors hover:bg-[rgba(245,158,11,0.14)]"
+              className="mt-6 inline-flex items-center justify-between rounded-lg border border-[rgba(255,201,60,0.35)] bg-[#0A0904]/70 px-4 py-2.5 font-mono text-xs text-[#ffe9a3] transition-colors hover:bg-[rgba(255,201,60,0.14)]"
             >
               <span>Read Security Policy</span>
               <ArrowUpRight size={13} />
