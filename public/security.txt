@@ -1,0 +1,5 @@
+Contact: https://github.com/Boxode/Boxode/security/advisories/new
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en, es
+Canonical: https://boxode.org/.well-known/security.txt
+Policy: https://boxode.org/security
