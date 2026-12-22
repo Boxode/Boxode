@@ -1,0 +1,26 @@
+# Cloudflare Workers Static Assets security and caching headers.
+# Applied to static assets served directly by Cloudflare (bypassing the Worker).
+# Worker-rendered routes receive matching headers via next.config.ts headers().
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-Permitted-Cross-Domain-Policies: none
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Origin-Agent-Cluster: ?1
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon/*
+  Cross-Origin-Resource-Policy: cross-origin
+
+https://:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
